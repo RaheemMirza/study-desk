@@ -1,4 +1,4 @@
-const prefix='tg-desk:'+self.registration.scope+':',cacheName=prefix+'1';
+const prefix='tg-desk:'+self.registration.scope+':',cacheName=prefix+'2';
 const files=['./','index.html','app.js','store.js','style.css','manifest.json','icon192.png','icon512.png','data/numerical.json','data/concepts.json','data/lessons.json','data/papers.json'];
 self.addEventListener('install',e=>e.waitUntil(caches.open(cacheName).then(c=>c.addAll(files))));
 self.addEventListener('activate',e=>e.waitUntil(caches.keys().then(names=>Promise.all(names.filter(n=>n.startsWith(prefix)&&n!==cacheName).map(n=>caches.delete(n)))).then(()=>self.clients.claim())));
