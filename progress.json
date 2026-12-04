@@ -1,0 +1,32 @@
+{
+  "batch": 1,
+  "checked": "2026-12-04",
+  "questions": 597,
+  "numericalVariants": 520,
+  "numericalFamilies": 13,
+  "subjects": {
+    "Telangana": 14,
+    "Geography": 7,
+    "Polity": 11,
+    "Economy": 5,
+    "History": 7,
+    "Science": 11,
+    "English": 6,
+    "Ethics": 4,
+    "Current affairs": 12,
+    "Arithmetic": 400,
+    "Reasoning": 120
+  },
+  "fullLengthPreliminary": 0,
+  "fullLengthFinal": 0,
+  "revisionPapers": 3,
+  "pending": [
+    "Full chapter instruction and exam-level editorial review",
+    "Advanced difficulty and visual reasoning",
+    "Expand original general studies and Telangana questions",
+    "20 full preliminary and 20 full final papers",
+    "Complete bilingual translation and independent review",
+    "Broader current affairs and PYQ analysis",
+    "Additional analytics, planner controls and real-device testing"
+  ]
+}
