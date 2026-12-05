@@ -37,18 +37,20 @@ const learnLink=subject=>'#Learn/'+encodeURIComponent(subject);
 const countLabel=(count,label)=>count+' '+label+(count===1?'':'s');
 
 function chapter(topic,subject){
- const qs=topicBank(topic,subject),q=qs[0],done=s.completed.includes(topic);
+ const qs=topicBank(topic,subject),done=s.completed.includes(topic);
+ const reading=lessons[subject][topic].map(({heading,text})=>
+  '<section><h3>'+esc(heading)+'</h3><p>'+esc(text)+'</p></section>'
+ ).join('');
  return '<details class="chapter" data-topic="'+esc(topic)+'"><summary><span>'+esc(topic)+'</span><small>'+
   (done?'✓ Complete · ':'')+countLabel(qs.length,'drill')+'</small></summary><div class="chapter-content">'+
-  (lessons[topic]?'<p>'+esc(lessons[topic].method)+'</p><p><b>Exam trap</b> '+esc(lessons[topic].trap)+'</p>':'')+
-  '<h3>'+esc(promptText(q))+'</h3>'+explain(q)+'<div class="row chapter-actions">'+
+  '<div class="lesson-reading" lang="en">'+reading+'</div><div class="row chapter-actions">'+
   btn('Practise chapter','topic',topic,'primary')+btn(done?'Mark incomplete':'Mark complete','complete',topic)+
   '</div>'+note('chapter/'+topic)+'</div></details>';
 }
 
 function learn(){
  if(!learnSubject){
-  return '<p class="page-intro">Choose a subject to explore its topics and practise with worked examples.</p>'+
+  return '<p class="page-intro">Choose a subject to read its lessons and practise what you learn.</p>'+
    '<ul class="subject-grid" aria-label="Subjects">'+subjects.map(subject=>{
     const subjectTopics=topics.filter(topic=>topicBank(topic,subject).length);
     const completed=subjectTopics.filter(topic=>s.completed.includes(topic)).length;
@@ -57,20 +59,19 @@ function learn(){
      ' complete</p><progress max="'+subjectTopics.length+'" value="'+completed+'" aria-label="Topics completed"></progress></a></li>';
    }).join('')+'</ul>';
  }
- return '<p class="page-intro">Open a topic for worked examples, practice drills and your notes.</p>'+
+ return '<p class="page-intro">Open a topic to read the lesson, take notes or start a practice drill.'+
+  (s.settings.lang==='తెలుగు'?' Lessons are in English.':'')+'</p>'+
   '<label class="chapter-search">Search topics<input type="search" id="search" value="'+esc(filter)+
-  '" placeholder="Search by topic or explanation"></label><section id="chapters" aria-label="Topics">'+chapters()+'</section>';
+  '" placeholder="Search lesson titles and text"></label><section id="chapters" aria-label="Topics">'+chapters()+'</section>';
 }
 
 function chapters(){
  const query=filter.trim().toLowerCase();
  return topics.filter(topic=>{
-  const questions=topicBank(topic,learnSubject);
-  if(!questions.length)return false;
-  const lesson=lessons[topic];
-  return [topic,lesson?.method,lesson?.trap,...questions.map(q=>q.why)].some(
-   text=>text?.toLowerCase().includes(query)
-  );
+  const sections=lessons[learnSubject][topic];
+  return sections && (topic.toLowerCase().includes(query)||sections.some(({heading,text})=>
+   heading.toLowerCase().includes(query)||text.toLowerCase().includes(query)
+  ));
  }).map(topic=>chapter(topic,learnSubject)).join('')||'<p class="empty-state">No topics match your search.</p>';
 }
 function activityReport(){
@@ -103,7 +104,7 @@ case 'Practice':case 'Mock tests':h=(page==='Mock tests'?papers.map((p,i)=>card(
 case 'Previous papers':h=card('Board papers and answer keys','<p>Use the board’s recruitment archive for official releases. This edition contains original practice only.</p><a href="'+board+'">Open recruitment board ↗</a><p><a href="https://merupulu.com/wp-content/uploads/2022/08/ts-constables-questionpaper-B-series-2022-time-557_watermark.pdf">28 August 2022 preliminary paper (external scan) ↗</a></p><a href="https://previousyearquestions.app/tslprb/2022/">2022 final key archive (match booklet code) ↗</a>');break;
 case 'Current affairs':h='<p>Selected events · checked 4 December 2026</p>'+bank.filter(q=>q.date).sort((a,b)=>b.date.localeCompare(a.date)).map(q=>card(q.date+' · '+q.topic,'<b>'+esc(promptText(q))+'</b>'+explain(q)+'<a href="'+q.source+'">Read source ↗</a>')).join('')+btn('Practise these events','ca');break;
 case 'Revision':h=card('Due for revision',due().map(t=>btn(t,'topic',t)).join(' ')||'No topics due today.')+card('Mistake notebook',rows.filter(x=>x.a!=null&&x.a!==x.q.key).length+' incorrect responses. '+btn('Reattempt mistakes','mistakes'))+card('Bookmarked questions',s.stars.map(id=>'<details><summary>'+esc(byId[id].q)+'</summary>'+explain(byId[id])+mark(byId[id])+'</details>').join('')||'Bookmark a question during practice to keep it here.')+'<h2>Quick recall</h2>'+topics.map(t=>'<details><summary>'+esc(topicBank(t)[0].q)+'</summary>'+explain(topicBank(t)[0])+'</details>').join('');break;
-case 'Study planner':h='<p>'+settings.hours+' hours available per day · daily goal '+settings.goal+' questions. Missed chapters stay eligible on the next day.</p>'+Array.from({length:7},(_,i)=>{let d=new Date();d.setDate(d.getDate()+i);let date=d.toLocaleDateString('en-CA'),list=plan(),t=list[i%list.length];return card(d.toLocaleDateString(undefined,{weekday:'long',month:'short',day:'numeric'}),t?'<b>'+esc(t)+'</b><p>Read the worked example, solve up to '+Math.min(settings.goal,topicBank(t).length)+' available drills, then review errors.</p>'+btn('Open practice','topic',t)+' '+btn(s.tasks[date+'|'+t]?'Completed ✓':'Mark task done','task',date+'|'+t):'Review bookmarked material.')}).join('');break;
+case 'Study planner':h='<p>'+settings.hours+' hours available per day · daily goal '+settings.goal+' questions. Missed chapters stay eligible on the next day.</p>'+Array.from({length:7},(_,i)=>{let d=new Date();d.setDate(d.getDate()+i);let date=d.toLocaleDateString('en-CA'),list=plan(),t=list[i%list.length];return card(d.toLocaleDateString(undefined,{weekday:'long',month:'short',day:'numeric'}),t?'<b>'+esc(t)+'</b><p>Read the lesson in Learn, solve up to '+Math.min(settings.goal,topicBank(t).length)+' available drills, then review errors.</p>'+btn('Open practice','topic',t)+' '+btn(s.tasks[date+'|'+t]?'Completed ✓':'Mark task done','task',date+'|'+t):'Review bookmarked material.')}).join('');break;
 case 'Analytics':h=activityReport()+'<p>Lifetime accuracy '+total.p+'% · Last 50 attempted '+stats(rows.filter(x=>x.a!=null).slice(-50)).p+'%. Topic recommendations start after five responses.</p>'+[...subjects,...topics].map(t=>{let r=stats(rows.filter(x=>x.q.subject===t||x.q.topic===t));return r.n?card(t,r.n+' attempts · '+r.p+'% accuracy<progress max="100" value="'+r.p+'"></progress>'+(r.n>=5&&r.p<70?btn('Revise this area','go','Learn'):'')):''}).join('')+btn('Export scores CSV','csv');break;
 case 'Physical tests':h=card('2026 Civil and equivalent posts','<p>Run → height measurement → long jump and shot put. Men: 1,600 m in 7:15 (ex-servicemen 9:30). Women: 800 m in 5:20. Run performance counts for codes 22, 23 and 25.</p><p>Standard height: men 167.6 cm, women 152.5 cm. Specified tribal candidates from listed Agency Areas: 160 and 150 cm respectively. See page 28 for the applicable districts and post codes.</p><p>Long jump: men 4 m, ex-servicemen 3.5 m, women 2.5 m. Shot put: men 6 m with 7.26 kg, women 4 m with 4 kg.</p><a href="'+pdf+'#page=27">Official standards ↗</a>')+card('Run log','<label>Distance'+sel('distance',['1600 m','800 m'])+'</label><label>Time in seconds<input id="seconds" type="number" min="1"></label>'+btn('Save run','run')+s.runs.slice(-10).reverse().map(r=>'<p>'+esc(r.join(' · '))+'</p>').join(''));break;
 case 'Settings':h=card('Study preferences','<label>Target date<input id="date" type="date" value="'+esc(settings.date)+'"></label><label>Daily questions<input id="goal" type="number" min="1" max="500" value="'+settings.goal+'"></label><label>Daily study hours<input id="hours" type="number" min=".25" max="24" step=".25" value="'+settings.hours+'"></label><label>Focus subject'+sel('weak',[settings.weak,...subjects.filter(t=>t!==settings.weak)])+'</label><label>Navigation language'+sel('lang',[settings.lang,settings.lang==='English'?'తెలుగు':'English'])+'</label><p>Telugu is available for numerical and reasoning drills. Other material is marked English only.</p><label>Wrong-answer deduction per mark<input id="penalty" type="number" min="0" max="1" step=".01" value="'+settings.penalty+'"></label><label>Text size<input id="size" type="number" min="15" max="26" value="'+settings.size+'"></label>'+btn('Save preferences','prefs','','primary'))+card('Device backup','<p>Progress stays in this browser. Clearing site data can erase it. Export a backup regularly.</p>'+btn('Export JSON','backup')+' <label>Restore JSON<input id="import" type="file" accept=".json"></label>'+btn('Reset progress','reset'))+card('Exam profile','<p>Rc No. 189/Rect./Rect-2/2026, 29 July. PWT: 200 questions, 200 marks, 180 minutes. Correct +1, wrong −0.2, blank 0. Minimum: OC/EWS 30%, BC 25%, SC/ST/ex-servicemen/home guards 20%.</p><p>FWE: 200 questions, 180 minutes. Maximum 200 for codes 21/26/27/28 and 100 for 22/23/25. Minimum: OC/EWS 40%, BC 35%, SC/ST/ex-servicemen 30%. Personality topics appear in the final. The app scores custom practice per question.</p><a href="'+pdf+'">Read the official notification ↗</a><p>Intermediate or equivalent by 29 July 2026. Code 26 also requires a valid LMV licence by that date. See paragraph 15 for category and post details. Age limits changed twice after the July notice.</p><a href="https://doc.tgprb.in/Supplementary+Notification+2026++dated+15-08-2026.pdf">15 August amendment ↗</a> · <a href="https://www.tgprb.in/SI_PC_2026/Second%20Supplementary%20Notification%202026%20%20dated10%20Sep%202026.pdf">10 September amendment ↗</a>');break;

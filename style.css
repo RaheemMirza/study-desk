@@ -171,6 +171,9 @@ summary { min-height: 36px; font-weight: 650; overflow-wrap: anywhere; }
 .chapter summary small { margin: 3px 0 0 19px; font-weight: 500; }
 .chapter[open] summary { border-bottom: 1px solid var(--line); }
 .chapter-content { padding: 4px 18px 14px; }
+.lesson-reading { max-width: 70ch; line-height: 1.65; }
+.lesson-reading h3 { margin: 1em 0 .3em; }
+.lesson-reading p { margin: 0 0 1em; }
 .chapter-actions { margin-top: 16px; }
 .empty-state { color: var(--muted); }
 

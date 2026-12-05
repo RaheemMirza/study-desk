@@ -1,1 +1,946 @@
-{"Percentages": {"method": "Treat the starting quantity as 100 equal parts. After a reduction of r%, the retained fraction is (100 − r)/100. To undo a percentage change, divide by the retained fraction.", "trap": "Write “percentage of what?” beside each percentage. A rise from 80 to 100 is 25%, while a fall from 100 to 80 is 20%."}, "Successive changes": {"method": "Turn each change into a multiplier and multiply in time order. A 10% gain followed by a 10% loss gives 1.10 × 0.90 = 0.99 of the original.", "trap": "Equal successive increases and decreases leave a net loss. A change of x% each way gives a loss of x²/100 percent."}, "Profit and loss": {"method": "Profit is selling price minus cost price. Unless the question specifies a margin on sales, profit percentage uses cost as the base. A discount uses the marked price as its base.", "trap": "A cost of ₹80 and sale of ₹100 gives 25% profit on cost but a 20% margin on sales."}, "Work rates": {"method": "Define one completed job as a unit. A worker finishing in d days completes 1/d per day. Add rates for simultaneous workers. Multiply a rate by the time actually worked.", "trap": "For workers joining late, split the timeline at the change of workforce. A leaking outlet subtracts a rate."}, "Trains": {"method": "At constant speed, time = distance/speed. A train passing a pole travels one train length. Clearing a platform requires one train length plus one platform length.", "trap": "Convert km/h to m/s by multiplying by 5/18. For two moving trains use their relative speed."}, "Mixtures": {"method": "Convert the ratio into actual component volumes first. Identify the component unchanged by the proposed addition. Solve the target ratio using that unchanged quantity.", "trap": "Adding water keeps the amount of milk fixed but changes the total volume. Removing a well-mixed portion reduces both components proportionally."}, "Weighted mean": {"method": "The mean is the total divided by the count. Recover each group total from group size × group mean, add the totals and divide by the combined count.", "trap": "A simple average of two group means works only when the two groups have equal size or equal means."}, "LCM": {"method": "The least common multiple is the shortest positive interval divisible by each cycle length. In prime factorisation take the largest exponent of every prime present.", "trap": "HCF answers largest equal grouping questions. LCM answers first simultaneous recurrence questions only when the cycles start together."}, "Simple interest": {"method": "For principal P, annual rate r% and time t years, interest = Prt/100. The accumulated amount is principal plus interest. Convert months to years first.", "trap": "At simple interest the annual interest stays constant. At compound interest each completed period changes the next interest base."}, "Mensuration": {"method": "Sketch the outer and inner rectangles and label dimensions. An inside border of width w reduces both length and breadth by 2w. Border area equals outer area minus inner area.", "trap": "Perimeter has units of length. Area has square units. Counting four strips without adjusting their corners can double-count corner squares."}, "Ranking": {"method": "For one person ranked from both ends, total people = front rank + back rank − 1. Use this relation only for a single line with no ties.", "trap": "When two distinct people are involved, first work out their positions measured from the same end."}, "Directions": {"method": "Use two signed axes. Combine east and west into one displacement and north and south into another. For perpendicular components x and y, distance from start is √(x²+y²).", "trap": "Distance walked adds the lengths of every leg. Displacement uses only the starting and ending points."}, "Series": {"method": "Write the differences between adjacent terms; if these are not constant, inspect changes in the differences. Also consider alternating subsequences and ratios.", "trap": "A short sequence can fit many rules. Use the rule supplied in the question and check every transition."}}
+{
+  "Arithmetic": {
+    "Percentages": [
+      {
+        "heading": "Choose the base",
+        "text": "A percentage describes how many parts there are for every hundred parts of a reference quantity. To find 18% of ₹250, multiply ₹250 by 0.18 to get ₹45. To express one amount as a percentage of another, divide the part by the reference quantity, then multiply by 100."
+      },
+      {
+        "heading": "Apply and reverse a change",
+        "text": "An increase of r% multiplies the original by 1 + r/100. A decrease multiplies it by 1 − r/100. A price that is ₹540 after a 10% cut was originally ₹540 ÷ 0.90 = ₹600. Adding 10% to ₹540 would use the reduced price as the base."
+      },
+      {
+        "heading": "Compare rates and quantities",
+        "text": "A pass rate rising from 40% to 50% rises by 10 percentage points. Relative to the original rate, the increase is 10 ÷ 40 = 25%. Label the denominator before calculating a relative change."
+      }
+    ],
+    "Successive changes": [
+      {
+        "heading": "Follow the changing base",
+        "text": "Each percentage change applies to the quantity just before it. Convert each change into a multiplier and take their product. To find the net percentage change, subtract 1 from the product and multiply by 100."
+      },
+      {
+        "heading": "Track an amount through two steps",
+        "text": "A stock of 500 items grows by 20% to 600, then shrinks by 15% to 510. The second change removes 90 items because its base is 600. The product 1.20 × 0.85 = 1.02 shows a net increase of 2%."
+      },
+      {
+        "heading": "Reverse a chain",
+        "text": "Divide the final amount by the product to recover the starting amount. Equal changes of x% up and down produce the product (1 + x/100)(1 − x/100) = 1 − (x/100)², so a 20% rise followed by a 20% fall leaves 96% of the original."
+      }
+    ],
+    "Profit and loss": [
+      {
+        "heading": "Follow the prices",
+        "text": "Cost price is what the seller pays. Marked price is the advertised price before discount. Selling price is the amount charged after discount. Profit equals selling price minus cost price. A negative result represents a loss."
+      },
+      {
+        "heading": "Use the right denominator",
+        "text": "Profit percentage usually divides profit by cost price. A profit margin divides profit by selling price. Discount percentage divides the discount by marked price. These percentages answer different questions even when the rupee amounts happen to coincide."
+      },
+      {
+        "heading": "Combine markup and discount",
+        "text": "An item costing ₹400 is marked 30% above cost at ₹520. A 10% discount takes the selling price to ₹468. The seller earns ₹68, or 17% on cost. The change multipliers 1.30 and 0.90 explain why subtracting the two percentages would overstate the profit."
+      }
+    ],
+    "Work rates": [
+      {
+        "heading": "Measure progress per unit of time",
+        "text": "Treat a job as one whole. Someone who completes it in six hours does 1/6 of the job per hour at a constant rate. Two people working independently on the same job contribute the sum of their hourly rates. An outlet draining a tank has a negative filling rate."
+      },
+      {
+        "heading": "Separate stages",
+        "text": "Suppose two workers can finish alone in six and twelve hours. Together their rate is 1/6 + 1/12 = 1/4 job per hour. After two hours they have completed half the job. If the faster worker leaves, the slower worker needs (1/2) ÷ (1/12) = 6 more hours."
+      },
+      {
+        "heading": "Keep units consistent",
+        "text": "Use hours throughout or convert every rate and duration to minutes. Add the work completed in each stage, and divide the remaining fraction by the rate of the people still working."
+      }
+    ],
+    "Trains": [
+      {
+        "heading": "Decide when the train has cleared",
+        "text": "When the front reaches a pole, the rear is one train length away. The train must move that length to clear the pole. When passing a platform, the front travels the platform length and then another train length before the rear clears the far edge."
+      },
+      {
+        "heading": "Calculate relative speed",
+        "text": "For trains moving in opposite directions, their speeds add. For one train overtaking another, subtract the slower speed from the faster. To pass completely after the fronts first meet or the faster front reaches the slower rear, the required relative distance is the sum of both lengths."
+      },
+      {
+        "heading": "Match metres with seconds",
+        "text": "Convert km/h to m/s by multiplying by 5/18. A 180 m train going 72 km/h moves at 20 m/s. Clearing a 120 m platform takes (180 + 120) ÷ 20 = 15 seconds."
+      }
+    ],
+    "Mixtures": [
+      {
+        "heading": "Convert ratio parts into amounts",
+        "text": "A ratio of 3:2 divides the mixture into five equal parts. In 25 litres this gives 15 litres of the first component and 10 litres of the second. A concentration is the amount of one component divided by the total."
+      },
+      {
+        "heading": "Track what stays fixed",
+        "text": "Adding only water to those 25 litres leaves the 15 litres of the first component unchanged. To bring its concentration to 50%, the new total must be 15 ÷ 0.50 = 30 litres. That requires 5 litres of water."
+      },
+      {
+        "heading": "Account for removal and replacement",
+        "text": "Removing a well-mixed sample takes away both components in their current proportions. Removing 5 litres from the original 25-litre mixture therefore removes 3 litres of the first component. Replacing the sample with water leaves 12 of that component in 25 litres, a concentration of 48%."
+      }
+    ],
+    "Weighted mean": [
+      {
+        "heading": "Rebuild the totals",
+        "text": "A mean is a total divided by a count. If 10 people average 60 marks, their total is 600 marks. If another 30 people average 80 marks, their total is 2,400 marks. Together they average (600 + 2,400) ÷ 40 = 75 marks."
+      },
+      {
+        "heading": "Interpret a weight",
+        "text": "Weights express how strongly each group or value contributes. In the example, the second group has three times as many people and pulls the combined mean closer to 80. For a course graded 40% on coursework and 60% on an exam, multiply the two marks by 0.40 and 0.60 and add them."
+      },
+      {
+        "heading": "Check the result",
+        "text": "With positive weights the mean lies between the smallest and largest values. When the question asks about adding or removing a person, update both the total and the count before dividing."
+      }
+    ],
+    "LCM": [
+      {
+        "heading": "Find a shared multiple",
+        "text": "The least common multiple is the smallest positive number divisible by all the given numbers. Factor 18 as 2 × 3² and 24 as 2³ × 3. Taking the largest exponent of each prime gives 2³ × 3² = 72. Each input divides 72 exactly."
+      },
+      {
+        "heading": "Interpret repeating events",
+        "text": "If two signals flash together now and repeat every 18 and 24 seconds, both flash again after 72 seconds. If they start at different times, list times or solve for a shared time using each starting offset. The LCM gives the spacing between coincidences once a coincidence exists."
+      },
+      {
+        "heading": "Recognise equal grouping",
+        "text": "The highest common factor is the largest number that divides every quantity. Cutting 18 m and 24 m ropes into the longest identical pieces with no waste uses their HCF of 6 m."
+      }
+    ],
+    "Simple interest": [
+      {
+        "heading": "Separate principal and interest",
+        "text": "Principal is the original amount. Under simple interest the same principal is used every period, so the interest grows at a constant rate. With an annual rate r%, principal P and time t in years, interest is P × r × t ÷ 100. Amount is principal plus interest."
+      },
+      {
+        "heading": "Convert the time",
+        "text": "At 8% per year, ₹5,000 earns ₹400 in one year. Over nine months, the time is 9/12 of a year, so the interest is ₹300 and the amount is ₹5,300."
+      },
+      {
+        "heading": "Solve in reverse",
+        "text": "Subtract the principal from the final amount before solving for the rate or duration. If interest compounds, each period uses the growing balance, so a second year can earn interest on the first year’s interest as well."
+      }
+    ],
+    "Mensuration": [
+      {
+        "heading": "Measure the boundary and the surface",
+        "text": "A rectangle of length L and width W has perimeter 2(L + W) and area L × W. Perimeter tells you how much edging is needed. Area tells you how much surface needs covering. Convert every length to the same unit before multiplying."
+      },
+      {
+        "heading": "Subtract the inner region",
+        "text": "A 12 m by 8 m garden with a 1 m path inside every edge has a 10 m by 6 m unpaved centre. Two edges reduce each dimension, so the path covers 96 − 60 = 36 m². For a path outside the original garden, add twice the path width to each dimension to find the outer rectangle."
+      },
+      {
+        "heading": "Extend to volume",
+        "text": "A box’s volume is base area times height. Its surface area is the sum of the areas of its faces. A length conversion of 1 m = 100 cm gives 1 m² = 10,000 cm² and 1 m³ = 1,000,000 cm³."
+      }
+    ]
+  },
+  "Reasoning": {
+    "Directions": [
+      {
+        "heading": "Draw a coordinate sketch",
+        "text": "Make east positive horizontally and north positive vertically. West and south are negative. Update the two coordinates after each movement. For turns, first identify the person’s facing direction, then rotate a quarter turn for left or right."
+      },
+      {
+        "heading": "Separate route and result",
+        "text": "Walking 6 km east, 8 km north and 12 km west ends 6 km west and 8 km north of the start. The route totals 26 km. The straight-line distance is √(6² + 8²) = 10 km and the endpoint lies to the northwest."
+      },
+      {
+        "heading": "Track facing independently",
+        "text": "Someone who walks north and turns right faces east. A second right turn points south. The final facing direction depends on the turns, while the position depends on the distances actually travelled."
+      }
+    ],
+    "Ranking": [
+      {
+        "heading": "Count people on each side",
+        "text": "In a row without ties, a person ranked seventh from the front has six people ahead. If they are fifth from the back, four people are behind. Including the person gives 6 + 1 + 4 = 11 people. In general add both ranks and subtract one."
+      },
+      {
+        "heading": "Use a common end",
+        "text": "In a row of 20, someone sixth from the back is 20 − 6 + 1 = 15th from the front. If another person is ninth from the front, there are 15 − 9 − 1 = 5 people between them."
+      },
+      {
+        "heading": "Distinguish people and positions",
+        "text": "Roughly sketch a short row with numbered spots. A rank includes the person at that spot, while the number between two ranks excludes both endpoints. When two people exchange places, their positions switch but the total stays fixed."
+      }
+    ],
+    "Series": [
+      {
+        "heading": "Look for a rule in the transitions",
+        "text": "For 4, 9, 16, 25, the gaps are 5, 7 and 9. The gaps grow by two, and the terms are also consecutive squares starting at 2². Both observations suggest the next term is 36. For a multiplicative series, check ratios or repeated multiplication with an added or subtracted amount."
+      },
+      {
+        "heading": "Check alternating patterns",
+        "text": "The series 3, 20, 6, 18, 9, 16 interleaves two patterns. Odd positions increase by 3 and even positions decrease by 2. Continue the appropriate subsequence to get 12 in the seventh position."
+      },
+      {
+        "heading": "Test every known term",
+        "text": "An attractive pattern in the last two terms can fail earlier. Check each transition, use any stated restriction, and compare candidate rules with the available choices when the series admits several continuations."
+      }
+    ]
+  },
+  "Telangana": {
+    "Architecture": [
+      {
+        "heading": "Read a Kakatiya temple",
+        "text": "The Ramappa or Rudreshwara Temple at Palampet is a Shiva temple of the Kakatiya period. Construction began in 1213 under the patronage of military chief Recharla Rudra. The main shrine rises above a platform, and its stepped tower uses lightweight porous bricks to reduce the load on the stone structure."
+      },
+      {
+        "heading": "Connect structure, sculpture and landscape",
+        "text": "Carved bracket figures in hard dolerite show movement and local dance traditions. The nearby Ramappa reservoir and agricultural land are part of the historical setting. Compare the monument with the Thousand Pillar Temple at Hanamkonda and the gateways of Warangal Fort to see how Kakatiya stonework served religious and civic settings."
+      }
+    ],
+    "Art and culture": [
+      {
+        "heading": "How ikat gets its pattern",
+        "text": "In Pochampally ikat, selected portions of yarn are tied to resist dye before weaving. Repeated tying and dyeing produce coloured segments. Weavers align those segments on the loom so the design appears as the threads cross. Warp ikat patterns the lengthwise yarns, weft ikat patterns the crosswise yarns, and double ikat patterns both."
+      },
+      {
+        "heading": "Other regional traditions",
+        "text": "Telangana’s crafts also include Cheriyal painted narrative scrolls, which support storytelling, and Nirmal painted objects and wooden toys. Performance traditions include Oggu Katha, in which performers tell stories through song and narration. Relate each tradition to its material or performance method to keep the names distinct."
+      }
+    ],
+    "Festivals": [
+      {
+        "heading": "Bathukamma and the seasonal landscape",
+        "text": "During Bathukamma, participants arrange seasonal flowers in layered stacks, gather to sing and circle the arrangements, and take them to water for immersion. The festival takes place around the Navaratri season. Flowers, songs and collective participation connect the celebration with the local landscape."
+      },
+      {
+        "heading": "Bonalu and Medaram",
+        "text": "In Bonalu, devotees carry offerings in decorated pots to honour Mahankali, especially in Hyderabad and Secunderabad. Sammakka–Saralamma Jatara at Medaram draws devotees to honour two figures revered in tribal tradition. Each celebration has a different centre of activity: a floral arrangement, an offering procession or a pilgrimage gathering."
+      }
+    ],
+    "Hyderabad State": [
+      {
+        "heading": "A princely state at independence",
+        "text": "In 1947 Hyderabad was a large princely state under the last Nizam, Mir Osman Ali Khan. It included Telugu-speaking Telangana and areas now in Maharashtra and Karnataka. The Nizam sought to retain independence, and a standstill agreement with India temporarily continued existing arrangements."
+      },
+      {
+        "heading": "Integration and later reorganisation",
+        "text": "Negotiations broke down amid escalating conflict. India’s military action in September 1948, known as Operation Polo, ended the Nizam’s attempt to remain separate. Hyderabad continued as a state within India until the 1956 linguistic reorganisation redistributed its regions. This sequence separates accession from the later merger that formed Andhra Pradesh."
+      }
+    ],
+    "Hyderabad dynasties": [
+      {
+        "heading": "From Golconda to the Nizams",
+        "text": "The Qutb Shahis ruled the Golconda kingdom and founded the city of Hyderabad under Muhammad Quli Qutb Shah in 1591. The Mughal conquest of Golconda in 1687 ended their rule. In 1724 Asaf Jah I established an autonomous dynasty in the Deccan as Mughal power weakened."
+      },
+      {
+        "heading": "Rule in the princely period",
+        "text": "Asaf Jahi rulers were known as Nizams. During British paramountcy Hyderabad retained its own ruler and administration. Mir Osman Ali Khan was the Nizam at Indian independence. Place the Qutb Shahis with Golconda and the founding of Hyderabad, and the Asaf Jahis with the later princely state."
+      }
+    ],
+    "Hyderabad monuments": [
+      {
+        "heading": "Origins of Hyderabad",
+        "text": "Muhammad Quli Qutb Shah founded Hyderabad in 1591 as the city expanded beyond Golconda. Charminar stands at the centre of the old city and takes its name from four minarets. Its arches open towards streets that formed part of the planned urban layout."
+      },
+      {
+        "heading": "Read monuments in their period",
+        "text": "Golconda Fort and the nearby Qutb Shahi tombs help trace the dynasty’s capital, defensive architecture and burial traditions. Chowmahalla Palace served as a ceremonial complex of the later Nizams. Identify a building’s patron, location and original function to place it in Hyderabad’s history."
+      }
+    ],
+    "Irrigation": [
+      {
+        "heading": "Store water and distribute it",
+        "text": "Reservoirs retain river flow and release water for use through canals. A gravity canal uses elevation to move water, while a lift scheme uses pumps to raise it. In Telangana, village tanks have historically stored monsoon runoff for use after the rains."
+      },
+      {
+        "heading": "Locate projects by basin",
+        "text": "Sri Ram Sagar, also called Pochampad, is on the Godavari. Nagarjuna Sagar is on the Krishna. Ramappa, Pakhal and Laknavaram illustrate the older tank-building tradition. A project’s river, reservoir and command area are three separate facts: the source, storage and land served."
+      }
+    ],
+    "Kakatiya rulers": [
+      {
+        "heading": "Warangal as a centre of power",
+        "text": "The Kakatiyas built a kingdom centred on Orugallu, now Warangal. Ganapati Deva expanded its reach, and Rudrama Devi succeeded him in the thirteenth century. Later ruler Prataparudra faced repeated expeditions from the Delhi Sultanate, which took Warangal in 1323."
+      },
+      {
+        "heading": "How the kingdom shaped the region",
+        "text": "Temples, forts and irrigation tanks show where rulers and local chiefs concentrated resources. Reservoirs supported cultivation across a landscape with seasonal rainfall. Inscriptions preserve evidence of donations, titles and local administration, while buildings show the skills and materials available to their patrons."
+      }
+    ],
+    "Regional movements": [
+      {
+        "heading": "Why agitation grew in 1969",
+        "text": "After the 1956 merger, disputes developed over how commitments on Telangana employment, education and public spending were implemented. Students and other groups organised protests in 1969 under the demand for a separate Telangana. The slogan Jai Telangana expressed this regional demand."
+      },
+      {
+        "heading": "A longer political sequence",
+        "text": "The Jai Andhra movement followed in 1972 with a distinct regional demand. The Six-Point Formula of 1973 sought a new arrangement for development and local opportunities. Renewed mobilisation in later decades eventually led to parliamentary reorganisation and Telangana’s formation in 2014."
+      }
+    ],
+    "Regional safeguards": [
+      {
+        "heading": "What the Mulki rules addressed",
+        "text": "Mulki rules originated in Hyderabad State and defined local status for certain public employment purposes. After the 1956 merger, disagreement over the effect of older domicile rules and newer regional protections helped make government recruitment a major political issue."
+      },
+      {
+        "heading": "Distinguish each layer of safeguards",
+        "text": "The 1956 Gentlemen’s Agreement was a broader political arrangement that also addressed spending and regional representation. Later arrangements following the Six-Point Formula used Article 371D and a Presidential Order to provide a framework for local opportunities in public employment and education. The three labels come from different historical stages."
+      }
+    ],
+    "River geography": [
+      {
+        "heading": "Trace the drainage network",
+        "text": "A tributary feeds a larger river, and a basin includes all the land draining towards that network. Hyderabad’s Musi joins the Krishna downstream. The Manjira is a tributary of the Godavari, as is the Pranahita, which is formed by the meeting of the Wardha and Wainganga."
+      },
+      {
+        "heading": "Use the map at two scales",
+        "text": "At city scale, rivers shape settlement, floodplains and local water management. At regional scale, the Krishna and Godavari connect Telangana to upstream and downstream areas across state borders. A river’s location within a city and its eventual basin are separate pieces of geographic information."
+      }
+    ],
+    "Safeguards": [
+      {
+        "heading": "Why an agreement accompanied the merger",
+        "text": "Representatives of Telangana and Andhra negotiated the 1956 Gentlemen’s Agreement as the two regions prepared to form Andhra Pradesh. The concern was that different administrative and economic histories could produce unequal access to public spending, education and jobs within one state."
+      },
+      {
+        "heading": "What the arrangement covered",
+        "text": "The agreement addressed regional expenditure, local employment protections and a regional committee. Such measures relied on administration and political oversight to put them into effect. Disputes about implementation became part of the background to the 1969 Telangana agitation."
+      }
+    ],
+    "State formation": [
+      {
+        "heading": "A parliamentary law created the state",
+        "text": "The Andhra Pradesh Reorganisation Act, 2014 provided for the formation of Telangana from part of Andhra Pradesh. The appointed day was 2 June 2014. The law addressed transition matters including representation, government employees, assets, liabilities and arrangements for water management."
+      },
+      {
+        "heading": "Why Hyderabad appears in both histories",
+        "text": "The Act provided for Hyderabad to serve as a common capital for a period of up to ten years. That temporary arrangement concerned the seat of government. Territorial reorganisation took effect on the appointed day, when Telangana and the successor state of Andhra Pradesh began functioning separately."
+      }
+    ],
+    "State reorganisation": [
+      {
+        "heading": "From Andhra State to Andhra Pradesh",
+        "text": "Andhra State was carved out of Madras State in 1953, with Kurnool as its capital. Telangana was then part of Hyderabad State. On 1 November 1956 the Telangana region and Andhra State came together to form Andhra Pradesh, with Hyderabad as capital."
+      },
+      {
+        "heading": "Compare the two reorganisations",
+        "text": "The 1956 merger brought two Telugu-speaking regions into one state. The 2014 reorganisation separated Telangana after decades of debate about regional safeguards, development and representation. Hyderabad State’s 1948 integration into India was an earlier change in political authority across a larger, multilingual territory."
+      }
+    ]
+  },
+  "Geography": {
+    "Dams": [
+      {
+        "heading": "How a reservoir works",
+        "text": "A dam blocks or regulates river flow, storing water upstream. Releases can feed canals, turn turbines or support downstream water supply. Storage can moderate floods when operators have space to hold incoming water. Sediment gradually reduces available capacity."
+      },
+      {
+        "heading": "Place projects on the river network",
+        "text": "Hirakud is on the Mahanadi near Sambalpur in Odisha. Bhakra is on the Sutlej and Sardar Sarovar is on the Narmada. Use an upstream-to-downstream sketch to connect a dam with the land it serves. Reservoirs also alter downstream flows and can submerge settlements and habitats."
+      }
+    ],
+    "Drainage": [
+      {
+        "heading": "Read a basin from its outlet",
+        "text": "A drainage basin is the land that contributes runoff to a river and its tributaries. A ridge or high ground can form a divide between neighbouring basins. The outlet connects the basin to a sea, a lake or a larger river."
+      },
+      {
+        "heading": "Trace peninsular flow",
+        "text": "The Western Ghats form a major divide. The Godavari, Krishna, Cauvery and Mahanadi flow broadly east into the Bay of Bengal. The Narmada and Tapi run west through structural valleys to the Arabian Sea. Where sediment accumulates at a mouth, distributaries may build a delta. Where tidal waters penetrate a widening mouth, an estuary can form."
+      }
+    ],
+    "Monsoon": [
+      {
+        "heading": "A seasonal shift in winds",
+        "text": "Summer heating contributes to lower pressure over the subcontinent and draws moist southwesterly winds inland. The Arabian Sea branch brings intense rain to windward slopes of the Western Ghats, leaving parts of the plateau in a rain shadow. The Bay of Bengal branch brings rain to eastern and northeastern India and the northern plains."
+      },
+      {
+        "heading": "Withdrawal and southeast coast rainfall",
+        "text": "From autumn, the southwest monsoon withdraws and low-level winds increasingly blow from the northeast. Winds that cross the Bay of Bengal can pick up moisture and bring rain to the Coromandel Coast. Depressions and cyclones can add to the seasonal rainfall along the southeast coast."
+      }
+    ],
+    "Plateaus": [
+      {
+        "heading": "An elevated expanse",
+        "text": "A plateau is an elevated area with a broad surface. Erosion can cut valleys through it, and its edges can form steep escarpments. The Deccan Plateau lies south of the Narmada and occupies much of peninsular India between the Western and Eastern Ghats."
+      },
+      {
+        "heading": "Rock, relief and river flow",
+        "text": "Much of the Deccan slopes east, helping explain the direction of several large rivers. Ancient basaltic lava flows cover a large region in the northwest called the Deccan Traps. Weathering of basalt is associated with black soils in many areas. The plateau as a whole includes varied rocks and landforms."
+      }
+    ],
+    "River systems": [
+      {
+        "heading": "Follow tributaries and confluences",
+        "text": "A confluence is where two rivers meet. At Devprayag, the Bhagirathi and Alaknanda meet and the downstream river is called the Ganga. Upstream, the Mandakini meets the Alaknanda at Rudraprayag. A river’s source, confluences and mouth each describe a different point."
+      },
+      {
+        "heading": "Read the lower basin",
+        "text": "Major tributaries including the Yamuna and Ghaghara add water and sediment to the Ganga. Rivers deposit sediment across floodplains as floodwaters spread and slow. Near the Bay of Bengal the Ganga and Brahmaputra river systems contribute to an extensive delta."
+      }
+    ],
+    "Soils": [
+      {
+        "heading": "How soils develop",
+        "text": "Parent rock, climate, organisms, relief and time shape soil. Particle size affects water movement. Sand drains quickly through relatively large pores. Clay holds more water and tends to drain more slowly."
+      },
+      {
+        "heading": "Compare important soil groups",
+        "text": "Black soil is often clay-rich, swells when wet and cracks when dry. Its moisture retention helps support crops such as cotton. Alluvial soils form from river deposits and vary from sand to clay. Lateritic soils develop where heavy weathering and leaching in warm, wet conditions leave iron-rich material."
+      }
+    ],
+    "Wildlife": [
+      {
+        "heading": "Habitat and connectivity",
+        "text": "A tiger reserve protects prey, water, cover and breeding habitat. Core areas focus on protection, while surrounding buffer areas support compatible land uses. Corridors between habitats let animals disperse and reduce isolation."
+      },
+      {
+        "heading": "Find Telangana’s reserves",
+        "text": "Amrabad Tiger Reserve lies in the Nallamala Hills in the Krishna landscape. Kawal Tiger Reserve lies farther north in Telangana. Studying a reserve by its terrain and river basin helps connect conservation to geography. Forest types, seasonal water and links to nearby habitat influence which species can thrive there."
+      }
+    ]
+  },
+  "Polity": {
+    "Constituent Assembly": [
+      {
+        "heading": "From proposal to draft",
+        "text": "The Constituent Assembly first met in December 1946. Most members from British Indian provinces were chosen indirectly by provincial legislatures. Rajendra Prasad became its president, and B. R. Ambedkar chaired the Drafting Committee. The committee prepared and revised text while the full Assembly debated provisions and amendments."
+      },
+      {
+        "heading": "Adoption and commencement",
+        "text": "The Assembly adopted the Constitution on 26 November 1949. Some provisions took effect immediately, and most came into force on 26 January 1950. Adoption marks acceptance of the document, while commencement marks when its provisions became operative. Republic Day commemorates the January milestone."
+      }
+    ],
+    "Constitutional bodies": [
+      {
+        "heading": "Where a body gets its authority",
+        "text": "A constitutional body has a basis in the text of the Constitution. Article 148 provides for the Comptroller and Auditor-General, Article 280 for the Finance Commission, Article 315 for Public Service Commissions and Article 324 for the Election Commission’s election functions. Bodies constituted by legislation draw their authority from a statute."
+      },
+      {
+        "heading": "Distinguish oversight roles",
+        "text": "The CAG audits public accounts within the applicable framework. Audit reports are submitted to the relevant constitutional authority and laid before the legislature. Legislative committees can then examine findings and seek explanations. Auditing spending, reviewing findings and approving funds are distinct roles."
+      }
+    ],
+    "Directive principles": [
+      {
+        "heading": "A programme for governance",
+        "text": "Part IV sets out Directive Principles of State Policy. Article 37 provides that courts cannot enforce these principles directly and that they are fundamental in governance. They guide lawmakers and governments in shaping social, economic and administrative policy."
+      },
+      {
+        "heading": "Read provisions by their aim",
+        "text": "Article 39 addresses goals including adequate livelihood and equal pay for equal work. Article 40 concerns village panchayats, Article 44 concerns a uniform civil code, and Article 48A concerns protection of the environment. A law adopted to pursue a directive still operates within the rest of the Constitution."
+      }
+    ],
+    "Election Commission": [
+      {
+        "heading": "The constitutional mandate",
+        "text": "Article 324 places supervision, direction and control of electoral rolls and elections to Parliament, state legislatures, the presidency and vice-presidency with the Election Commission of India. Electoral administration includes scheduling, overseeing polling and counting, and issuing directions within the applicable law."
+      },
+      {
+        "heading": "Local elections have a different authority",
+        "text": "State Election Commissions supervise elections to panchayats and municipalities under the local government provisions. For example, a state assembly constituency and a municipal ward elect representatives through different constitutional election authorities. Identify the office being filled before naming the responsible commission."
+      }
+    ],
+    "Federal finance": [
+      {
+        "heading": "Why revenues are shared",
+        "text": "The Union and states have different revenue powers and spending responsibilities. Federal transfers help states finance services and address differences in their revenue capacity. Vertical distribution refers to the Union–state split, while horizontal distribution refers to how the states’ share is divided among states."
+      },
+      {
+        "heading": "Separate recommendation and implementation",
+        "text": "Article 280 provides for the Finance Commission to recommend tax devolution and principles for specified grants. The GST Council under Article 279A makes recommendations on GST matters. Grants, tax shares and GST policy can all affect a state’s resources through different mechanisms."
+      }
+    ],
+    "Fundamental duties": [
+      {
+        "heading": "Citizen responsibilities in Part IVA",
+        "text": "Article 51A lists Fundamental Duties. They include respecting the Constitution, protecting the natural environment, preserving shared cultural heritage, developing scientific temper and safeguarding public property. The 42nd Amendment introduced the duties in 1976."
+      },
+      {
+        "heading": "How duties operate",
+        "text": "The 86th Amendment added a duty for parents or guardians to provide educational opportunities to children aged six to fourteen. A duty can guide interpretation and public policy, and a specific law can enforce related conduct. For example, environmental protection is a constitutional duty, while a penalty for pollution comes from applicable law."
+      }
+    ],
+    "Fundamental rights": [
+      {
+        "heading": "Guarantees and limits",
+        "text": "Part III protects rights including equality, liberty, freedom of religion and constitutional remedies. Article 14 guarantees equality before law and equal protection of the laws. Article 17 abolishes untouchability, and Article 21 protects life and personal liberty."
+      },
+      {
+        "heading": "Identify the provision and remedy",
+        "text": "Some rights apply to every person, while Article 19 freedoms are guaranteed to citizens and have specified grounds for restrictions. Article 32 provides access to the Supreme Court to enforce Fundamental Rights. High Courts can issue writs under Article 226 for these rights and for other legal purposes within their jurisdiction."
+      }
+    ],
+    "Local government": [
+      {
+        "heading": "Rural and urban frameworks",
+        "text": "The 73rd Amendment added Part IX for panchayats and the Eleventh Schedule. The 74th added Part IXA for municipalities and the Twelfth Schedule. A Gram Sabha is the body of registered voters in the village area. A Gram Panchayat is an elected institution."
+      },
+      {
+        "heading": "Elections, functions and finance",
+        "text": "State Election Commissions oversee local elections. State Finance Commissions review local bodies’ financial position and recommend arrangements. The schedules list possible functional areas; state legislation determines how powers and responsibilities are devolved in practice."
+      }
+    ],
+    "Parliament": [
+      {
+        "heading": "Chambers and legislative procedure",
+        "text": "Parliament consists of the President, Lok Sabha and Rajya Sabha. Both houses ordinarily participate in passing legislation. Lok Sabha represents constituencies through direct elections, while Rajya Sabha represents states and certain union territories and includes nominated members."
+      },
+      {
+        "heading": "How a Money Bill moves",
+        "text": "A Money Bill deals with the matters in Article 110 and is introduced in Lok Sabha. Rajya Sabha may recommend changes within 14 days. Lok Sabha can accept or reject those recommendations. When Rajya Sabha does not return the bill within that period, it is deemed passed in the form passed by Lok Sabha."
+      }
+    ],
+    "Preamble": [
+      {
+        "heading": "The source and purposes of authority",
+        "text": "The Preamble begins with the people of India as the source of constitutional authority. Sovereign refers to independent authority, democratic to government grounded in the people, and republic to a non-hereditary head of state. Justice, liberty, equality and fraternity express goals for the constitutional order."
+      },
+      {
+        "heading": "The 1976 changes",
+        "text": "The 42nd Amendment inserted socialist and secular into the description of the republic and added integrity to the phrase concerning national unity. Courts can use the Preamble to interpret constitutional provisions. A claim to a particular legal remedy still depends on the relevant operative provisions."
+      }
+    ],
+    "Writs": [
+      {
+        "heading": "Match the order to the problem",
+        "text": "Habeas corpus tests the legality of detention. Mandamus directs performance of a public duty. Prohibition can stop a lower court or tribunal from continuing proceedings beyond its jurisdiction. Certiorari can quash a decision on applicable legal grounds. Quo warranto tests a person’s legal authority to hold a public office."
+      },
+      {
+        "heading": "Choose the court’s constitutional power",
+        "text": "Article 32 empowers the Supreme Court to issue writs for enforcing Fundamental Rights. Article 226 gives High Courts writ jurisdiction for Fundamental Rights and other legal purposes. Begin with what happened and the relief sought, then identify which order addresses it."
+      }
+    ]
+  },
+  "Economy": {
+    "Employment": [
+      {
+        "heading": "Recognise unused labour",
+        "text": "Unemployment concerns people without work who are available for and seeking it under the relevant measurement definition. Underemployment includes working fewer hours than desired or using less capacity than one could. Disguised unemployment arises when some workers could leave an activity without reducing its output."
+      },
+      {
+        "heading": "Explain different causes",
+        "text": "Seasonal unemployment follows changes in labour demand during the year. Frictional unemployment can occur while a worker moves between jobs. Structural unemployment can persist when available jobs require skills workers do not yet have. On a family farm, everyone may be busy while additional workers contribute little to total output."
+      }
+    ],
+    "Fiscal policy": [
+      {
+        "heading": "Follow government spending and revenue",
+        "text": "Fiscal policy uses public expenditure, taxes and borrowing to influence economic activity and finance services. Higher spending or lower taxes can increase demand, depending on how households and firms respond. Spending on infrastructure can also affect the economy’s productive capacity over time."
+      },
+      {
+        "heading": "Read the deficit",
+        "text": "A fiscal deficit measures the gap between total expenditure and receipts other than borrowing. The gap indicates a financing requirement. Monetary policy influences financial conditions through central bank actions such as changes in the policy interest rate. A budget measure and a rate decision work through different channels."
+      }
+    ],
+    "GST": [
+      {
+        "heading": "A tax on supply",
+        "text": "Goods and Services Tax is an indirect tax on supplies of goods and services within its legal scope. Suppliers generally account for the tax, and its cost can be passed through in prices. GST within a state ordinarily has central and state components, while inter-state supplies generally involve integrated GST."
+      },
+      {
+        "heading": "Why input credit matters",
+        "text": "If an eligible firm paid ₹30 GST on inputs and collects ₹50 on its sale, it can generally use the eligible ₹30 credit and remit ₹20. The credit mechanism reduces tax cascading across stages. Eligibility and exemptions affect the actual amount, so a worked example assumes ordinary creditable transactions."
+      }
+    ],
+    "National income": [
+      {
+        "heading": "What GDP counts",
+        "text": "Gross domestic product measures the value of final goods and services produced within a country over a period. Adding value at each stage avoids double counting. If a mill sells flour for ₹40 and a bakery sells the resulting bread for ₹70, their combined contribution can be counted through the ₹70 final sale or through value added at each stage."
+      },
+      {
+        "heading": "Distinguish production from transfers",
+        "text": "A cash gift or sale of a previously produced asset transfers ownership. A newly supplied brokerage or repair service adds current production. Nominal GDP uses current prices, while real GDP adjusts for price changes so comparisons can better reflect changes in output."
+      }
+    ],
+    "Price indices": [
+      {
+        "heading": "Track the cost of a basket",
+        "text": "A price index compares prices with a reference period. If a basket costing ₹800 in the base period later costs ₹840, its index rises from 100 to 105. Consumer price indices give different items weights based on their role in household expenditure."
+      },
+      {
+        "heading": "Separate the level from its growth rate",
+        "text": "Inflation is the percentage change in the index between two periods. If the index rises from 105 to 110.25, inflation over that interval is 5% because 105 is the denominator. An index can continue rising while inflation falls, meaning prices are still increasing at a slower rate."
+      }
+    ]
+  },
+  "History": {
+    "Buddhism": [
+      {
+        "heading": "The traditional life sequence",
+        "text": "Buddhist tradition places Siddhartha Gautama’s birth at Lumbini, his enlightenment at Bodh Gaya, his first teaching at Sarnath and his death at Kushinagar. These places mark different stages and became pilgrimage centres."
+      },
+      {
+        "heading": "Teaching and spread",
+        "text": "The Four Noble Truths explain suffering, its origin, its cessation and the path leading to that cessation. The Eightfold Path concerns conduct, mental discipline and understanding. Monastic communities and lay patrons helped sustain and transmit the teachings, and Ashoka’s patronage formed part of Buddhism’s later spread."
+      }
+    ],
+    "Early empires": [
+      {
+        "heading": "The Mauryan state",
+        "text": "Chandragupta Maurya founded the Mauryan Empire, with its centre at Pataliputra. Over time it controlled much of the subcontinent. Officials and provincial centres helped administer distant territories. Ashoka’s inscriptions offer evidence about how a ruler communicated across these regions."
+      },
+      {
+        "heading": "Read Ashoka’s edicts as evidence",
+        "text": "Major Rock Edict XIII describes suffering associated with the conquest of Kalinga and expresses remorse. Other edicts discuss dhamma through ideas such as restraint, respect and welfare. An inscription records the message the ruler chose to present. Historians compare it with other evidence when reconstructing administration and society."
+      }
+    ],
+    "Indian National Congress": [
+      {
+        "heading": "An all-India political forum",
+        "text": "The Indian National Congress first met in Bombay in 1885, chaired by W. C. Bonnerjee. A. O. Hume helped organise it. Early sessions brought leaders together to discuss public expenditure, representative institutions and participation in government."
+      },
+      {
+        "heading": "Changing methods over time",
+        "text": "Early Congress leaders often used petitions and public argument to seek reforms. Later movements brought wider participation through boycotts, non-cooperation and civil disobedience. Distinguish the founding session, subsequent leadership debates and the mass movements of the twentieth century."
+      }
+    ],
+    "Indus civilisation": [
+      {
+        "heading": "Urban life from material evidence",
+        "text": "The mature Harappan phase, roughly 2600–1900 BCE, included cities with planned streets, brick construction and drainage. Mohenjo-daro’s Great Bath shows careful brickwork and waterproofing. Its precise use remains uncertain. Sites such as Dholavira show different local approaches, including stone construction and water storage."
+      },
+      {
+        "heading": "What everyday objects reveal",
+        "text": "Standardised weights, seals and craft remains show organised exchange and production. The Indus script remains undeciphered, so political institutions and religious beliefs are harder to reconstruct than urban layouts or craft techniques. Archaeologists compare sites and the contexts in which objects were found."
+      }
+    ],
+    "National movement": [
+      {
+        "heading": "How mass campaigns changed",
+        "text": "Non-Cooperation in the early 1920s asked people to withdraw support from colonial institutions. Civil Disobedience in 1930 encouraged deliberate breaches of particular colonial laws. Quit India in 1942 called for an end to British rule and triggered widespread protest after leaders were arrested."
+      },
+      {
+        "heading": "Why salt became a focus",
+        "text": "Gandhi’s march from Sabarmati to Dandi in 1930 made the colonial salt monopoly a visible public issue. Salt was a common necessity, and making it offered an action that people in different places could repeat. The march became the opening episode of a much wider campaign."
+      }
+    ],
+    "Revolt of 1857": [
+      {
+        "heading": "Origins and spread",
+        "text": "Sepoys at Meerut rebelled in May 1857 and moved to Delhi, where Bahadur Shah Zafar became a symbolic leader. Controversy over rifle cartridges helped trigger the revolt. Annexations, grievances about service and local conflicts also influenced participation."
+      },
+      {
+        "heading": "Regional leaders and consequences",
+        "text": "Rani Lakshmibai led resistance in Jhansi, Begum Hazrat Mahal was prominent in Awadh and Kunwar Singh led resistance in parts of Bihar. Participation and aims varied by region. The British suppressed the revolt, and in 1858 the Crown took over government from the East India Company."
+      }
+    ],
+    "Swadeshi": [
+      {
+        "heading": "Partition and protest",
+        "text": "The British partition of Bengal in 1905 provoked opposition. Swadeshi encouraged locally produced goods and institutions, while boycott urged people to stop buying selected foreign goods. Public meetings, songs and education initiatives helped carry the movement beyond legislative debate."
+      },
+      {
+        "heading": "Effects and limits",
+        "text": "Using local goods turned daily purchasing into political action and encouraged Indian enterprise. Participation varied by region and social group, and the cost or availability of alternatives shaped individual choices. The partition was annulled in 1911, while the movement’s methods influenced later campaigns."
+      }
+    ]
+  },
+  "Science": {
+    "Biology": [
+      {
+        "heading": "Divide the work inside a cell",
+        "text": "The cell membrane controls exchange with the surroundings. The nucleus stores most of a human cell’s DNA. Ribosomes assemble proteins, and the endoplasmic reticulum and Golgi apparatus help process and route many of them. Lysosomes break down materials and recycle cellular components."
+      },
+      {
+        "heading": "How cells supply ATP",
+        "text": "Cells use ATP to drive processes such as muscle contraction and active transport. Glycolysis begins breaking down glucose in the cytoplasm. In aerobic respiration, mitochondria carry out the citric acid cycle and oxidative phosphorylation. Oxygen serves as the final electron acceptor, and most ATP from aerobic glucose metabolism is made by oxidative phosphorylation."
+      }
+    ],
+    "Chemistry": [
+      {
+        "heading": "Read the pH scale",
+        "text": "pH measures hydrogen ion activity on a logarithmic scale. At 25°C pure water is neutral at about pH 7. Aqueous solutions below 7 are acidic and those above 7 are basic at that temperature. A solution at pH 4 has ten times the hydrogen ion activity of one at pH 5."
+      },
+      {
+        "heading": "Strength, concentration and reaction",
+        "text": "Concentration describes how much solute is present in a given volume. Acid strength describes how readily an acid transfers protons in water. Diluting an acid lowers its concentration. Adding a suitable base can neutralise it in a reaction that often produces water and a salt."
+      }
+    ],
+    "Electricity": [
+      {
+        "heading": "Track charge and energy",
+        "text": "Current measures charge flowing per second in amperes. Voltage measures energy transferred per unit charge in volts. Resistance describes opposition to current. For an ohmic resistor, V = IR. Electrical power is P = VI for a direct-current circuit."
+      },
+      {
+        "heading": "Why transformers change current",
+        "text": "A transformer uses a changing magnetic field to transfer energy between coils. A step-up transformer has more secondary turns and gives higher voltage. Ideally, for the same transferred power, current decreases in inverse proportion to the voltage increase. Transmission at higher voltage reduces current and therefore heating losses proportional to I²R in the lines."
+      }
+    ],
+    "Environment": [
+      {
+        "heading": "Energy through an ecosystem",
+        "text": "Producers use light or chemical energy to build organic matter. Consumers obtain energy by eating producers or other consumers. A food web connects multiple feeding relationships, and feeding positions are called trophic levels."
+      },
+      {
+        "heading": "Energy flows and matter cycles",
+        "text": "Organisms use energy for maintenance and movement and release heat through metabolism. Only a fraction of the energy at one level becomes biomass available to the next. Decomposers break down dead matter and return nutrients to forms organisms can use. Nutrients cycle while usable energy needs a continuing supply."
+      }
+    ],
+    "Human circulation": [
+      {
+        "heading": "Follow one complete circuit",
+        "text": "Blood from the body enters the right atrium, passes to the right ventricle and travels through pulmonary arteries to the lungs. Pulmonary veins return oxygenated blood to the left atrium. The left ventricle pumps it through the aorta to the body."
+      },
+      {
+        "heading": "Relate vessel structure to function",
+        "text": "Arteries carry blood away from the heart and veins return it. This direction explains why the pulmonary artery can carry oxygen-poor blood. Capillaries provide short paths for oxygen, nutrients and wastes to move between blood and tissues. Heart valves help keep flow moving forward."
+      }
+    ],
+    "Light": [
+      {
+        "heading": "How a convex lens bends rays",
+        "text": "A convex lens converges rays parallel to its principal axis towards a focal point. In a ray diagram, one ray travels parallel to the axis and bends through the far focus. A second ray through the optical centre is drawn straight in the thin-lens approximation."
+      },
+      {
+        "heading": "What changes as the object moves",
+        "text": "An object beyond the focal length gives a real, inverted image that can be projected onto a screen. Beyond twice the focal length the image is smaller, and between one and two focal lengths it is larger. Inside the focal length the emerging rays diverge. Their backward extensions meet on the object side, giving the upright magnified virtual image used by a magnifying glass."
+      }
+    ],
+    "Motion": [
+      {
+        "heading": "Describe motion with a reference point",
+        "text": "Distance is total path length, while displacement gives the change in position with direction. Average speed divides distance by time, and average velocity divides displacement by time. A full lap can give positive average speed and zero average velocity."
+      },
+      {
+        "heading": "How velocity can change",
+        "text": "Acceleration measures change in velocity per unit time. A runner at steady speed on a circular track accelerates because their direction changes continuously. In uniform circular motion the acceleration points toward the centre, while the instantaneous velocity is tangent to the circle."
+      }
+    ],
+    "Nutrition": [
+      {
+        "heading": "What the body gets from food",
+        "text": "Carbohydrate and fat supply energy, and protein provides amino acids for growth and repair. Vitamins and minerals support specific processes in small quantities. Fibre helps support normal bowel function. A varied diet supplies these nutrients through foods with different composition."
+      },
+      {
+        "heading": "Connect a deficiency to its function",
+        "text": "Vitamin C is needed for normal collagen formation, and severe deficiency causes scurvy. Vitamin D supports calcium absorption and bone mineralisation, and severe deficiency can cause rickets in children. Vitamin A supports normal vision and deficiency can cause night blindness. Iron is needed for haemoglobin, so low iron can contribute to anaemia."
+      }
+    ],
+    "Plant biology": [
+      {
+        "heading": "Two transport systems",
+        "text": "Xylem carries water and dissolved minerals from roots to stems and leaves. Evaporation from leaves creates tension that helps pull a continuous water column upward. Stomata regulate gas exchange and affect water loss."
+      },
+      {
+        "heading": "Sugars move from sources to sinks",
+        "text": "Phloem moves sugars from producing or releasing tissues to places that use or store them. A mature leaf often acts as a source, and a root, fruit or growing shoot can act as a sink. During sprouting, a stored reserve can become a source for new growth. The route depends on which tissues supply and consume sugars at that time."
+      }
+    ],
+    "Sound": [
+      {
+        "heading": "A vibration that travels",
+        "text": "Sound moves through matter as particles pass disturbances to neighbouring particles. In air, compressions and rarefactions travel along the direction of propagation. A vacuum lacks the particles needed to pass the vibration."
+      },
+      {
+        "heading": "Frequency, amplitude and echoes",
+        "text": "Frequency counts cycles per second in hertz and is closely related to pitch. Larger pressure amplitudes generally produce louder sounds. Wave speed equals frequency times wavelength. An echo is reflected sound. If it returns in 0.4 seconds at 340 m/s, the reflecting wall is 340 × 0.4 ÷ 2 = 68 m away."
+      }
+    ],
+    "Units": [
+      {
+        "heading": "Build units from quantities",
+        "text": "SI base units include metre for length, kilogram for mass and second for time. Derived units combine base units. A newton is kg·m/s², a joule is a newton-metre, and a watt is a joule per second. Pressure is force per area, so a pascal is a newton per square metre."
+      },
+      {
+        "heading": "Use units to check a calculation",
+        "text": "Convert before substituting. Delivering 600 joules in 30 seconds gives 20 joules per second, or 20 watts. A result in joules would represent energy. Unit algebra can catch a misplaced factor even when the numerical answer looks reasonable."
+      }
+    ]
+  },
+  "English": {
+    "Agreement": [
+      {
+        "heading": "Find the head of the subject",
+        "text": "The finite verb agrees with the grammatical subject. In “The list of addresses is on the desk,” the head is “list.” The plural “addresses” is inside a modifying phrase. Expressions headed by “each” or “every” normally take singular agreement, as in “Each of the forms requires a signature.”"
+      },
+      {
+        "heading": "Handle joined subjects and inverted order",
+        "text": "Subjects joined by “and” generally take a plural verb. With “or” and “nor,” agreement often follows the nearer subject, though rewriting may make a mixed construction clearer. In “There are two files on the desk,” the verb agrees with “two files,” which follows it."
+      }
+    ],
+    "Articles": [
+      {
+        "heading": "Introduce and identify",
+        "text": "Use “a” or “an” with a singular countable noun when introducing one member of a class: “A visitor left a bag.” Once the object is identifiable, “the” fits: “The bag is at reception.” Plural and uncountable nouns can appear without an article when speaking generally, as in “Water freezes.”"
+      },
+      {
+        "heading": "Listen to the next sound",
+        "text": "Choose “an” before a vowel sound and “a” before a consonant sound. “An honest reply” begins with a vowel sound because the h is silent. “A university” begins with a /y/ sound. An intervening adjective determines the sound, as in “an unusual result.”"
+      }
+    ],
+    "Idioms": [
+      {
+        "heading": "Read the phrase as a unit",
+        "text": "An idiom has a conventional meaning that may differ from the literal meanings of its words. “Break the ice” means easing initial social awkwardness. “Once in a blue moon” means very rarely. Interpret the entire expression before checking an individual word."
+      },
+      {
+        "heading": "Use context and register",
+        "text": "In “A short introduction broke the ice before the interview,” the situation supports a social meaning. “Under the weather” usually means feeling unwell and suits informal conversation. In formal records, plain descriptions can communicate the same information more precisely."
+      }
+    ],
+    "Prepositions": [
+      {
+        "heading": "Time and place",
+        "text": "Use “at” for a point such as “at noon,” “on” for dates and days such as “on Monday,” and “in” for broader periods such as “in July.” In location phrases, “at the gate,” “on the table” and “in the room” describe a point, a surface and an enclosure."
+      },
+      {
+        "heading": "Learn common combinations",
+        "text": "Some words conventionally take a particular preposition. A person is responsible “for” a task, interested “in” a subject and dependent “on” a resource. Meaning can change with the preposition: “responsible to the manager” identifies the person to whom someone is accountable."
+      }
+    ],
+    "Tenses": [
+      {
+        "heading": "Place events on a timeline",
+        "text": "Simple past presents a completed past event. Past continuous presents an activity in progress at a past moment. In “I was cooking when the lights went out,” the activity provides background and the shorter event interrupts it."
+      },
+      {
+        "heading": "Mark earlier events and present connections",
+        "text": "Past perfect uses “had” plus a past participle for an event earlier than another past reference point. “The office had closed by the time we arrived” places closing first. Present perfect uses “has” or “have” plus a past participle and connects something earlier to the present, as in “She has finished the report.”"
+      }
+    ],
+    "Voice": [
+      {
+        "heading": "Choose the focus",
+        "text": "In active voice the grammatical subject performs the action. In passive voice the receiver becomes the subject. “The team cleaned the hall” becomes “The hall was cleaned by the team.” Use the appropriate form of “be” plus the past participle and keep the original tense."
+      },
+      {
+        "heading": "Preserve meaning while changing emphasis",
+        "text": "“The team will clean the hall” becomes “The hall will be cleaned.” The agent may be omitted when unknown or unimportant. A normal passive needs a verb with an object that can become the subject. An intransitive sentence such as “The guests arrived” has no such object."
+      }
+    ]
+  },
+  "Ethics": {
+    "Conflict of interest": [
+      {
+        "heading": "Identify the competing interests",
+        "text": "A conflict exists when a private interest could improperly influence a public duty. It can be actual, potential or reasonably perceived. A selection officer with a financial stake in a bidder faces a conflict even before a decision is made."
+      },
+      {
+        "heading": "Protect the decision process",
+        "text": "Disclose the relevant relationship promptly through the designated channel. Follow recusal or reassignment requirements and document how the matter was handled. These steps allow the decision to be made on published criteria and make it possible to review the process later."
+      }
+    ],
+    "Emotional intelligence": [
+      {
+        "heading": "Notice emotion before acting",
+        "text": "Self-awareness is recognising your own emotional response. Self-regulation is choosing what to do with it. During a tense exchange, notice the urge to react, pause and check the actual concern before making promises or decisions."
+      },
+      {
+        "heading": "Combine empathy with clear limits",
+        "text": "Reflect the issue in plain language and confirm what the person needs. Explain what can be done now and which steps require another authority. A calm tone supports communication, while accurate information and follow-through address the underlying concern."
+      }
+    ],
+    "Equal access": [
+      {
+        "heading": "Identify barriers in the process",
+        "text": "Equal access means people can understand requirements and participate in a service. A single communication channel, inaccessible form or physical barrier may prevent that. Ask the person directly about their preferred assistance and offer feasible options such as written instructions, accessible formats or interpretation."
+      },
+      {
+        "heading": "Keep decisions consistent",
+        "text": "An accommodation changes how a person participates while the relevant eligibility criteria still apply. For instance, providing an accessible form enables someone to submit the same facts as other applicants. Preserve privacy and record the information needed for the decision."
+      }
+    ],
+    "Public service": [
+      {
+        "heading": "Accuracy and procedural fairness",
+        "text": "Public officials should apply published criteria consistently, listen to relevant facts and explain the next procedural step. A person who cannot communicate easily may need interpretation or a different format to give an accurate account. Confirm the substance before recording it."
+      },
+      {
+        "heading": "Accountability in everyday decisions",
+        "text": "Keep a record of the reasons for a decision, the material considered and any follow-up promised. Protect confidential information and share only what the process requires. Explain available review or escalation routes when the matter falls outside the officer’s authority."
+      }
+    ]
+  },
+  "Current affairs": {
+    "National": [
+      {
+        "heading": "Understand the national observances",
+        "text": "Independence Day commemorates the end of British colonial rule on 15 August 1947. Republic Day marks the commencement of most provisions of the Constitution on 26 January 1950. Gandhi Jayanti on 2 October commemorates Gandhi’s birth in 1869. The three dates recognise distinct events."
+      },
+      {
+        "heading": "Count anniversaries and editions",
+        "text": "The nth anniversary counts completed years since an event. An ordinal observance can count the founding year as its first edition. For Republic Day, counting 1950 as the first observance makes 2026 the 77th. Counting 1947 as the first Independence Day makes 2026 the 80th Independence Day. Read the wording of the announcement to see which convention is being used."
+      }
+    ],
+    "Economy": [
+      {
+        "heading": "Follow the budget cycle",
+        "text": "India’s financial year begins on 1 April and ends on 31 March. The Union Budget sets out estimated receipts and expenditure for the coming financial year. The Union Budget for 2026–27 was presented on 1 February 2026 and concerns the financial year beginning in April 2026."
+      },
+      {
+        "heading": "Read figures by period and status",
+        "text": "Budget estimates show planned amounts, revised estimates update them, and actuals show recorded outcomes. Compare the same type of figure across years where possible. Tax proposals, spending demands and appropriations have different roles in moving from an announced plan to authorised spending."
+      }
+    ],
+    "Parliament": [
+      {
+        "heading": "Why supplemental funding comes to Parliament",
+        "text": "The annual budget estimates the resources ministries will need. During the year, some voted grants may prove insufficient or a new service may require expenditure. Supplementary Demands for Grants allow the government to seek additional parliamentary approval."
+      },
+      {
+        "heading": "From vote to withdrawal authority",
+        "text": "The Lok Sabha votes the demands for additional grants. An appropriation bill then provides authority for withdrawal from the Consolidated Fund for the approved expenditure. A parliamentary report about one stage helps identify how far the proposal has proceeded."
+      }
+    ],
+    "Telangana": [
+      {
+        "heading": "Read recruitment notices by stage",
+        "text": "A recruitment notification identifies the post, eligibility, selection stages and other rules. Later notices may update dates or report completion of a particular exam. Civil and equivalent Sub-Inspector and Police Constable recruitment are separate streams, so the post name matters even when both notices come from the same board."
+      },
+      {
+        "heading": "Match a report with its notice",
+        "text": "The study set pairs the 29 July 2026 Constable notification with a separate November notice on the SI preliminary written test. Track the issuing board, reference number, post, test stage and date together. For deadlines and eligibility, consult the notice and any amendments for the specific post."
+      }
+    ],
+    "Culture": [
+      {
+        "heading": "Living heritage and built heritage",
+        "text": "Intangible cultural heritage includes practices, performances, knowledge and skills transmitted within communities. UNESCO inscribed Deepavali on the Representative List of the Intangible Cultural Heritage of Humanity in December 2025. The festival has varied regional practices, and its living forms are central to the recognition."
+      },
+      {
+        "heading": "What safeguarding involves",
+        "text": "Safeguarding can include documenting knowledge, supporting practitioners and helping communities pass traditions to younger generations. Built heritage protection addresses sites and structures, with tools such as conservation and site management. A practice can take place in a historic site while remaining a distinct subject of recognition."
+      }
+    ],
+    "Public administration": [
+      {
+        "heading": "Civil Services Day and public institutions",
+        "text": "India observes Civil Services Day on 21 April. It recalls Sardar Vallabhbhai Patel’s 1947 address to civil service probationers. The observance provides a setting for discussion of administration and recognition of work in implementing public programmes."
+      },
+      {
+        "heading": "Assess service delivery",
+        "text": "Administrative performance concerns whether people can access a service, how reliably it is delivered and what results follow. For example, a district programme can report both the number of applications processed and the time applicants waited. These figures answer different questions about reach and responsiveness."
+      }
+    ],
+    "Technology": [
+      {
+        "heading": "National Technology Day",
+        "text": "India observes National Technology Day on 11 May, a date associated with the 1998 Pokhran tests. The observance also highlights research, engineering and the application of science. Annual themes can shift emphasis between topics such as innovation, ethics and inclusive access."
+      },
+      {
+        "heading": "Connect a theme to a concrete use",
+        "text": "For a public technology project, ask who can use it, how its performance is assessed and who is accountable for mistakes. A digital service can shorten processing time while creating barriers for people who lack connectivity. Design and implementation determine who benefits."
+      }
+    ],
+    "International": [
+      {
+        "heading": "International Day of Yoga",
+        "text": "The United Nations proclaimed 21 June the International Day of Yoga in 2014, and the first observance took place in 2015. The date and the annual theme serve different roles: one identifies the recurring observance, and the other frames that year’s events."
+      },
+      {
+        "heading": "Read annual themes in context",
+        "text": "The 2026 theme, Yoga for Healthy Ageing, invites organisers to consider different ages, abilities and settings. To study any international observance, record the date, the organisation that established it and the specific year attached to the theme."
+      }
+    ],
+    "Education": [
+      {
+        "heading": "Teachers’ Day and national recognition",
+        "text": "India observes Teachers’ Day on 5 September, the birthday of scholar and former President S. Radhakrishnan. The National Awards to Teachers recognise contributions to education and are presented around this observance. In 2026 President Droupadi Murmu conferred the awards in New Delhi on 5 September. World Teachers’ Day falls on 5 October."
+      },
+      {
+        "heading": "Understand what a citation records",
+        "text": "An award citation describes particular work, such as an approach to classroom participation or inclusive learning. Compare the level of education, the practice recognised and the students it served. These details explain why an award announcement matters beyond its date and recipient list."
+      }
+    ]
+  }
+}

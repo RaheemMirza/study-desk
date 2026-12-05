@@ -13,4 +13,13 @@ for q in questions:
     assert 0<=q['key']<4 and all(q[k] for k in ['source','why','subject','topic','level'])
 for p in load('papers.json'):
     assert set(p['ids'])<=ids and len(set(p['ids']))==len(p['ids'])
+lessons=load('lessons.json')
+chapters={(q['subject'],q['topic']) for q in questions}
+assert {(subject,topic) for subject,topics in lessons.items() for topic in topics}==chapters
+for subject,topic in chapters:
+    sections=lessons[subject][topic]
+    assert isinstance(sections,list) and len(sections)>=2, (subject,topic)
+    for section in sections:
+        assert all(isinstance(section[key],str) and section[key].strip() for key in ('heading','text')), (subject,topic)
+print(len(chapters),'lessons')
 print(len(questions),'records;',len({q['topic'] for q in questions}),'topics;',Counter(q['subject'] for q in questions))
