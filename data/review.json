@@ -1,0 +1,176 @@
+{
+  "Arithmetic": {
+    "Percentages": {
+      "takeaway": "Use the original value as the base for a percentage change. Divide by the change multiplier to work backwards.",
+      "formulas": [
+        ["Find a part", "Part = whole × p ÷ 100"],
+        ["Find the percentage", "p = part ÷ whole × 100"],
+        ["Percentage change", "(new − original) ÷ original × 100%"],
+        ["Apply or reverse a change", "New = original × (1 ± p/100). Original = new ÷ (1 ± p/100)."]
+      ]
+    },
+    "Successive changes": {
+      "takeaway": "Multiply change factors in order. Use a negative percentage for a decrease.",
+      "formulas": [
+        ["Final value", "Original × (1 + a/100) × (1 + b/100)"],
+        ["Net change for two steps", "(a + b + ab/100)%"],
+        ["Same rise and fall", "A rise of p% and fall of p% give a net loss of (p²/100)%."]
+      ]
+    },
+    "Profit and loss": {
+      "takeaway": "CP is cost price, SP is selling price, and MP is marked price. Profit and loss use CP. Discount uses MP.",
+      "formulas": [
+        ["Profit or loss", "Profit = SP − CP. Loss = CP − SP."],
+        ["Profit or loss percentage", "Profit or loss ÷ CP × 100%"],
+        ["Selling price and cost price", "SP = CP × (1 ± p/100). CP = SP ÷ (1 ± p/100)."],
+        ["Discount", "Discount % = (MP − SP) ÷ MP × 100%. SP = MP × (1 − d/100) for a d% discount."],
+        ["Profit margin", "Profit ÷ SP × 100%"]
+      ]
+    },
+    "Work rates": {
+      "takeaway": "Treat the whole job as 1. Use a negative rate for a leak and split the problem when the workforce changes.",
+      "formulas": [
+        ["Individual rate", "Rate = 1 ÷ time to finish alone"],
+        ["Work completed", "Work = net rate × time. Time = remaining work ÷ net rate."],
+        ["Two workers together", "Together time = 1 ÷ (1/a + 1/b) = ab ÷ (a + b), where a and b are times alone."],
+        ["Same job, different speeds", "Rate A : rate B = time B : time A"]
+      ]
+    },
+    "Trains": {
+      "takeaway": "Use metres and seconds together. Count the full distance the front must travel before the rear clears the obstacle.",
+      "formulas": [
+        ["Speed, distance and time", "Speed = distance ÷ time. Distance = speed × time. Time = distance ÷ speed."],
+        ["Unit conversions", "km/h → m/s: × 5/18. m/s → km/h: × 18/5."],
+        ["Pass a pole or platform", "Pole time = train length ÷ speed. Platform time = (train length + platform length) ÷ speed."],
+        ["Two trains passing", "Time = (length A + length B) ÷ relative speed."],
+        ["Relative speed", "Opposite directions: v₁ + v₂. Same direction: |v₁ − v₂|."]
+      ]
+    },
+    "Mixtures": {
+      "takeaway": "Keep both concentrations on the same scale. When you add only water, the amount of the other component stays fixed.",
+      "formulas": [
+        ["Convert a ratio into volumes", "For A:B = a:b and total V, A = Va ÷ (a + b) and B = Vb ÷ (a + b)."],
+        ["Concentration and dilution", "Concentration = component ÷ total. If component amount is fixed, C₁V₁ = C₂V₂."],
+        ["Alligation", "If Cₗ < Cₜ < Cₕ, lower-strength amount : higher-strength amount = (Cₕ − Cₜ) : (Cₜ − Cₗ)."],
+        ["Repeated removal and replacement", "Original liquid left after n rounds = V × (1 − x/V)ⁿ. Start with V, remove x each round, replace with a different liquid, and mix each time."]
+      ]
+    },
+    "Weighted mean": {
+      "takeaway": "Recover group totals before combining groups. The combined mean is closer to the mean of the larger group.",
+      "formulas": [
+        ["Mean and total", "Mean = total ÷ count. Total = count × mean."],
+        ["Combined mean", "(n₁m₁ + n₂m₂) ÷ (n₁ + n₂), where n is group size and m is group mean."],
+        ["General weighted mean", "Σ(weight × value) ÷ Σ(weights)"],
+        ["Add or remove one value", "New mean = (old total ± value) ÷ (old count ± 1)."]
+      ]
+    },
+    "LCM": {
+      "takeaway": "Use LCM for repeating events that start together and HCF for the largest equal grouping without leftovers.",
+      "formulas": [
+        ["Prime factor rule", "LCM: take each prime’s highest exponent. HCF: take each common prime’s lowest exponent."],
+        ["Two positive integers", "LCM(a, b) × HCF(a, b) = a × b"],
+        ["Cycles starting together", "Time to next coincidence = LCM of the cycle lengths, expressed in the same unit."]
+      ]
+    },
+    "Simple interest": {
+      "takeaway": "P is principal, R is the annual rate as a percent number, and T is time in years. Divide months by 12 before substituting.",
+      "formulas": [
+        ["Interest and final amount", "SI = PRT ÷ 100. Amount = P + SI = P(1 + RT/100)."],
+        ["Find the principal", "P = 100 × SI ÷ (RT), or amount ÷ (1 + RT/100)."],
+        ["Find the rate or time", "R = 100 × SI ÷ (PT). T = 100 × SI ÷ (PR)."]
+      ]
+    },
+    "Mensuration": {
+      "takeaway": "L and W are length and width, a is side length, r is radius, h is vertical height, ℓ is slant height, and w is path width.",
+      "formulas": [
+        ["Rectangle and square", "Rectangle area = LW, perimeter = 2(L + W). Square area = a², perimeter = 4a."],
+        ["Triangle and parallelogram", "Triangle area = ½ × base × h. Parallelogram area = base × h."],
+        ["Circle and semicircle", "Circle area = πr², circumference = 2πr. Semicircle area = πr²/2, perimeter including diameter = πr + 2r."],
+        ["Rectangular paths", "Inside: LW − (L − 2w)(W − 2w). Outside: (L + 2w)(W + 2w) − LW."],
+        ["Cuboid and cube", "Cuboid volume = LWh, total surface area = 2(LW + Wh + hL). Cube volume = a³, total surface area = 6a²."],
+        ["Cylinder and cone", "Cylinder volume = πr²h, total surface area = 2πr(r + h). Right cone volume = πr²h/3, total surface area = πr(r + ℓ), with ℓ = √(r² + h²)."],
+        ["Sphere", "Volume = 4πr³/3. Surface area = 4πr²."],
+        ["Units", "1 m² = 10,000 cm². 1 m³ = 1,000,000 cm³ = 1,000 L."]
+      ]
+    }
+  },
+  "Reasoning": {
+    "Ranking": {
+      "takeaway": "Ranks start at 1. Convert both people’s ranks to the same end before counting positions between them. These rules assume a row with no ties.",
+      "formulas": [
+        ["Same person ranked from both ends", "Total N = front rank + back rank − 1"],
+        ["Convert a rank", "Back rank = N − front rank + 1"],
+        ["Count on one side", "Ahead = front rank − 1. Behind = back rank − 1."],
+        ["Between two people", "|rank A − rank B| − 1, using distinct ranks from the same end."]
+      ]
+    },
+    "Directions": {
+      "takeaway": "Assign east and north positive signs. Track where the walker faces separately from where they finish.",
+      "formulas": [
+        ["Net position", "x = east distance − west distance. y = north distance − south distance."],
+        ["Straight-line distance", "√(x² + y²). Distance walked = sum of all leg lengths."],
+        ["Turns", "Clockwise compass order: N → E → S → W → N. Right = one step forward, left = one step back, U-turn = two steps."]
+      ]
+    },
+    "Series": {
+      "takeaway": "Try differences, ratios, then odd and even positions as separate sequences. Check the proposed rule against every term.",
+      "formulas": [
+        ["Arithmetic pattern", "aₙ = a₁ + (n − 1)d, where d is the constant difference."],
+        ["Geometric pattern", "aₙ = a₁ × rⁿ⁻¹, where r is the constant ratio."],
+        ["Constant second difference", "Next gap = last gap + second difference. Next term = last term + next gap."],
+        ["Common number patterns", "Squares: n². Cubes: n³. Triangular numbers: n(n + 1)/2."],
+        ["Alphabet positions", "A = 1 through Z = 26. Reverse position = 27 − forward position."]
+      ]
+    }
+  },
+  "Telangana": {
+    "State reorganisation": {"takeaway": "Andhra State formed in 1953. It merged with the Telangana region of Hyderabad State in 1956 to form Andhra Pradesh. Telangana became a separate state on 2 June 2014."},
+    "Regional movements": {"takeaway": "Link the 1969 Telangana agitation, 1972 Jai Andhra movement and 1973 Six-Point Formula to disputes over regional opportunities and safeguards."},
+    "Hyderabad dynasties": {"takeaway": "The Qutb Shahis ruled from Golconda and founded Hyderabad. The Asaf Jahi Nizams ruled the later princely state."},
+    "Irrigation": {"takeaway": "Sri Ram Sagar is on the Godavari and Nagarjuna Sagar is on the Krishna. A command area is the land served by a project."}
+  },
+  "Geography": {
+    "Drainage": {"takeaway": "The Narmada and Tapi flow west to the Arabian Sea. Major rivers including the Godavari, Krishna, Cauvery and Mahanadi flow east to the Bay of Bengal."},
+    "Monsoon": {"takeaway": "The southwest monsoon brings summer rainfall. Northeasterly winds crossing the Bay of Bengal bring autumn rain to the Coromandel Coast."},
+    "Soils": {"takeaway": "Black soil holds moisture and cracks as it dries. Alluvial soil comes from river deposits. Lateritic soil develops under strong weathering and leaching."}
+  },
+  "Polity": {
+    "Fundamental rights": {"takeaway": "Part III covers rights. Article 14 covers equality before the law, Article 17 abolishes untouchability, and Article 21 protects life and personal liberty."},
+    "Directive principles": {"takeaway": "Part IV guides governance. Article 44 concerns a uniform civil code. Fundamental duties are in Part IVA, Article 51A."},
+    "Parliament": {"takeaway": "A Money Bill starts in Lok Sabha. Rajya Sabha has 14 days to return it with recommendations."},
+    "Constitutional bodies": {"takeaway": "Article 148: CAG. Article 280: Finance Commission. Article 315: Public Service Commissions. Article 324: Election Commission."}
+  },
+  "Economy": {
+    "National income": {"takeaway": "GDP measures current domestic production. Real GDP adjusts for price changes. Value added avoids counting intermediate inputs twice."},
+    "Price indices": {"takeaway": "Inflation = (new index − old index) ÷ old index × 100%. When inflation falls but stays positive, prices are rising more slowly."},
+    "Fiscal policy": {"takeaway": "Fiscal policy works through public spending, revenue and borrowing. Monetary policy works through central-bank tools and financial conditions."}
+  },
+  "History": {
+    "Indus civilisation": {"takeaway": "Mohenjo-daro is associated with the Great Bath. Dholavira illustrates water storage and stone construction. The script remains undeciphered."},
+    "Revolt of 1857": {"takeaway": "Meerut and Delhi were early centres. Link Jhansi to Rani Lakshmibai, Awadh to Begum Hazrat Mahal and Bihar to Kunwar Singh."},
+    "National movement": {"takeaway": "Connect Non-Cooperation with the early 1920s, the Dandi March and Civil Disobedience with 1930, and Quit India with 1942."}
+  },
+  "Science": {
+    "Units": {"takeaway": "Force uses newtons, energy uses joules, power uses watts, and pressure uses pascals. One watt equals one joule per second."},
+    "Human circulation": {"takeaway": "Right heart → lungs → left heart → body. Arteries carry blood away from the heart and veins carry blood toward it."},
+    "Light": {"takeaway": "A convex lens forms an upright, magnified virtual image when the object is inside its focal length. Beyond the focal length it forms a real, inverted image."},
+    "Motion": {"takeaway": "Speed uses distance, velocity uses displacement, and acceleration measures change in velocity per unit time. Direction can change even at constant speed."}
+  },
+  "English": {
+    "Agreement": {"takeaway": "Match the verb to the head of the subject. In “the list of names is ready,” the head is “list.”"},
+    "Articles": {"takeaway": "Choose a or an by the next sound. Use the when the reader can identify the person or thing."},
+    "Tenses": {"takeaway": "Use had + past participle for an event earlier than another past reference point. Use has or have + past participle for a connection to the present."},
+    "Voice": {"takeaway": "Move the object to subject position and use the correct tense of be + past participle to form the passive."}
+  },
+  "Ethics": {
+    "Conflict of interest": {"takeaway": "Disclose interests that could affect impartiality. Follow recusal or reassignment requirements and document how the matter was handled."},
+    "Equal access": {"takeaway": "Ask which accommodation would help the person participate. Apply consistent eligibility criteria and preserve privacy."},
+    "Public service": {"takeaway": "Confirm the facts, apply the relevant criteria, record reasons and explain the next procedural step."}
+  },
+  "Current affairs": {
+    "National": {"takeaway": "Republic Day marks constitutional commencement and Independence Day marks independence. An ordinal observance may include the founding year."},
+    "Economy": {"takeaway": "India’s financial year runs from 1 April to 31 March. Compare budget estimates, revised estimates and actuals by period and category."},
+    "Parliament": {"takeaway": "Supplementary demands seek additional grants. An appropriation bill authorises withdrawal for approved expenditure."},
+    "Telangana": {"takeaway": "Read recruitment notices by board, reference number, post, stage and date. SI and Constable notices cover separate recruitment streams."}
+  }
+}

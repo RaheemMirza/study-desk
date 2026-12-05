@@ -22,4 +22,19 @@ for subject,topic in chapters:
     for section in sections:
         assert all(isinstance(section[key],str) and section[key].strip() for key in ('heading','text')), (subject,topic)
 print(len(chapters),'lessons')
+review=load('review.json')
+math_subjects={'Arithmetic','Reasoning'}
+assert review.keys()==lessons.keys()
+for subject,topics in review.items():
+    assert topics and topics.keys()<=lessons[subject].keys()
+    if subject in math_subjects:
+        assert topics.keys()==lessons[subject].keys()
+    for topic,entry in topics.items():
+        assert entry['takeaway'].strip(), (subject,topic)
+        if subject in math_subjects:
+            formulas=entry['formulas']
+            assert len(formulas)>=2 and all(
+                len(pair)==2 and all(isinstance(text,str) and text.strip() for text in pair)
+                for pair in formulas
+            ), (subject,topic)
 print(len(questions),'records;',len({q['topic'] for q in questions}),'topics;',Counter(q['subject'] for q in questions))

@@ -1,7 +1,8 @@
 import {openStore,score} from './store.js';
 const app=document.querySelector('#app'),nav=document.querySelector('nav');
-const pages=['Dashboard','Learn','Practice','Mock tests','Previous papers','Current affairs','Revision','Study planner','Analytics','Physical tests','Settings'];
-const te=['డాష్‌బోర్డ్','పాఠాలు','సాధన','నమూనా పరీక్షలు','గత ప్రశ్నపత్రాలు','వర్తమాన అంశాలు','పునశ్చరణ','అధ్యయన ప్రణాళిక','విశ్లేషణ','దేహదారుఢ్య పరీక్షలు','సెట్టింగులు'];
+const themeToggle=document.querySelector('#theme-toggle');
+const pages=['Dashboard','Learn','Quick Review','Practice','Mock tests','Previous papers','Current affairs','Revision','Study planner','Analytics','Physical tests','Settings'];
+const te=['డాష్‌బోర్డ్','పాఠాలు','సంక్షిప్త పునశ్చరణ','సాధన','నమూనా పరీక్షలు','గత ప్రశ్నపత్రాలు','వర్తమాన అంశాలు','పునశ్చరణ','అధ్యయన ప్రణాళిక','విశ్లేషణ','దేహదారుఢ్య పరీక్షలు','సెట్టింగులు'];
 const fresh=()=>({version:1,history:[],active:null,notes:{},stars:[],completed:[],revision:{},runs:[],tasks:{},settings:{date:'2026-12-20',goal:25,hours:2,weak:'Telangana',lang:'English',dark:true,size:17,penalty:.2}});
 const esc=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const btn=(label,action,value='',cls='')=>'<button class="'+cls+'" data-act="'+action+'" data-v="'+esc(value)+'">'+esc(label)+'</button>';
@@ -9,7 +10,7 @@ const card=(title,body)=>'<article><h3>'+esc(title)+'</h3>'+body+'</article>';
 const sel=(id,values)=>'<select id="'+id+'">'+values.map(v=>'<option>'+esc(v)+'</option>').join('')+'</select>';
 const shuffle=a=>{a=[...a];for(let i=a.length-1;i>0;i--){let j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
 const day=()=>new Date().toLocaleDateString('en-CA'),board='https://www.tgprb.in/',pdf='https://doc.tgprb.in/PC+(Civil+et+al)+2026+Notification+dated+29-07-2026.pdf';
-let papers,lessons,db,s,bank,byId,topics,subjects,page,learnSubject,filter='',last=null;
+let papers,lessons,review,db,s,bank,byId,topics,subjects,page,learnSubject,filter='',last=null;
 const save=()=>db.save(s).catch(()=>{document.querySelector('#storage').textContent='Save failed • export a backup'});
 const items=t=>t.ids.map(id=>byId[id]);
 const entries=()=>s.history.flatMap(t=>items(t).map((q,i)=>({q,a:t.answers[i],t})));
@@ -33,22 +34,32 @@ function mark(q){return btn(s.stars.includes(q.id)?'★ Bookmarked':'☆ Bookmar
 function note(id){return '<label>Personal note<textarea data-note="'+esc(id)+'">'+esc(s.notes[id])+'</textarea></label>'}
 function finish(){const t=s.active;if(!t)return;t.end=t.deadline?Math.min(Date.now(),t.deadline):Date.now();s.history.push(t);for(const topic of new Set(items(t).map(q=>q.topic))){const rows=items(t).map((q,i)=>({q,a:t.answers[i]})).filter(x=>x.q.topic===topic&&x.a!=null);if(!rows.length)continue;const prev=s.revision[topic],stage=stats(rows).p<80?0:Math.min(4,(prev?.stage??-1)+1);s.revision[topic]={stage,date:t.end+[1,3,7,15,30][stage]*86400000}}last=t;s.active=null;save();location.hash='Results';render()}
 function session(){let t=s.active;if(!t)return '<p>No active session.</p>'+btn('Choose practice','go','Practice');let i=t.at,q=byId[t.ids[i]],learn=t.mode==='Learn';return '<div class="row"><b>'+esc(t.title)+'</b><span class="clock" id="clock"></span></div>'+card('Question '+(i+1)+' of '+t.ids.length,'<small>'+esc(label(q))+'</small><h2>'+esc(promptText(q))+'</h2>'+q.options.map((o,j)=>btn(String.fromCharCode(65+j)+'. '+o,'answer',j,'option '+(t.answers[i]===j?'sel':''))).join('')+(learn&&t.answers[i]!=null?explain(q):'')+btn(t.flags.includes(i)?'Unmark review':'Mark for review','flag')+' '+btn('Clear response','clear')+' '+btn(s.stars.includes(q.id)?'★ Saved':'☆ Bookmark','star',q.id))+'<div class="row">'+btn('Previous','jump',Math.max(0,i-1))+btn('Save and next','jump',Math.min(i+1,t.ids.length-1),'primary')+btn('Submit session','finish')+'</div><details><summary>Question navigator</summary><p>✓ Answered · ○ Visited · ⚑ Review</p><div class="palette">'+t.ids.map((_,j)=>btn((t.flags.includes(j)?'⚑':t.answers[j]!=null?'✓':t.visited.includes(j)?'○':'')+(j+1),'jump',j,t.flags.includes(j)?'flag':t.answers[j]!=null?'answered':'')).join('')+'</div></details>'}
-const learnLink=subject=>'#Learn/'+encodeURIComponent(subject);
+const learnLink=(subject,topic)=>'#Learn/'+encodeURIComponent(subject)+(topic?'/'+encodeURIComponent(topic):'');
+const reviewLink=subject=>'#Quick%20Review/'+encodeURIComponent(subject);
 const countLabel=(count,label)=>count+' '+label+(count===1?'':'s');
 
-function chapter(topic,subject){
+function formulaList(formulas){
+ return '<dl class="formula-list">'+formulas.map(([name,formula])=>
+  '<div><dt>'+esc(name)+'</dt><dd>'+esc(formula)+'</dd></div>'
+ ).join('')+'</dl>';
+}
+
+function chapter(topic,subject,open){
+ const reference=review[subject]?.[topic];
  const qs=topicBank(topic,subject),done=s.completed.includes(topic);
  const reading=lessons[subject][topic].map(({heading,text})=>
   '<section><h3>'+esc(heading)+'</h3><p>'+esc(text)+'</p></section>'
  ).join('');
- return '<details class="chapter" data-topic="'+esc(topic)+'"><summary><span>'+esc(topic)+'</span><small>'+
+ return '<details class="chapter" data-topic="'+esc(topic)+'"'+(open?' open':'')+'><summary><span>'+esc(topic)+'</span><small>'+
   (done?'✓ Complete · ':'')+countLabel(qs.length,'drill')+'</small></summary><div class="chapter-content">'+
+  (reference?.formulas?'<section class="lesson-formulas" lang="en"><h3>Exam formulas</h3><p>'+
+   esc(reference.takeaway)+'</p>'+formulaList(reference.formulas)+'</section>':'')+
   '<div class="lesson-reading" lang="en">'+reading+'</div><div class="row chapter-actions">'+
   btn('Practise chapter','topic',topic,'primary')+btn(done?'Mark incomplete':'Mark complete','complete',topic)+
   '</div>'+note('chapter/'+topic)+'</div></details>';
 }
 
-function learn(){
+function learn(openTopic){
  if(!learnSubject){
   return '<p class="page-intro">Choose a subject to read its lessons and practise what you learn.</p>'+
    '<ul class="subject-grid" aria-label="Subjects">'+subjects.map(subject=>{
@@ -62,18 +73,45 @@ function learn(){
  return '<p class="page-intro">Open a topic to read the lesson, take notes or start a practice drill.'+
   (s.settings.lang==='తెలుగు'?' Lessons are in English.':'')+'</p>'+
   '<label class="chapter-search">Search topics<input type="search" id="search" value="'+esc(filter)+
-  '" placeholder="Search lesson titles and text"></label><section id="chapters" aria-label="Topics">'+chapters()+'</section>';
+  '" placeholder="Search lesson titles and text"></label><section id="chapters" aria-label="Topics">'+chapters(openTopic)+'</section>';
 }
 
-function chapters(){
+function chapters(openTopic){
  const query=filter.trim().toLowerCase();
  return topics.filter(topic=>{
   const sections=lessons[learnSubject][topic];
+  const reference=review[learnSubject]?.[topic];
   return sections && (topic.toLowerCase().includes(query)||sections.some(({heading,text})=>
    heading.toLowerCase().includes(query)||text.toLowerCase().includes(query)
-  ));
- }).map(topic=>chapter(topic,learnSubject)).join('')||'<p class="empty-state">No topics match your search.</p>';
+  )||reference?.formulas?.flat().some(text=>text.toLowerCase().includes(query)));
+ }).map(topic=>chapter(topic,learnSubject,topic===openTopic)).join('')||'<p class="empty-state">No topics match your search.</p>';
 }
+function quickReview(subject){
+ const subjects=Object.keys(review);
+ const selected=Object.hasOwn(review,subject)?subject:subjects[0];
+ return '<p class="page-intro">Scan exam formulas and key facts by subject.</p>'+
+  '<div class="review-filters" role="group" aria-label="Review subject">'+subjects.map(name=>
+   '<a href="'+reviewLink(name)+'"'+(name===selected?' aria-current="true"':'')+'>'+esc(name)+'</a>'
+  ).join('')+'</div><h2>'+esc(selected)+'</h2><div class="review-grid" lang="en">'+
+  Object.entries(review[selected]).map(([topic,{takeaway,formulas}])=>
+   card(topic,'<p>'+esc(takeaway)+'</p>'+(formulas?formulaList(formulas):'')+
+    '<a class="lesson-link" href="'+learnLink(selected,topic)+'">Read lesson <span aria-hidden="true">→</span></a>')
+  ).join('')+'</div>';
+}
+
+function applyTheme(){
+ document.documentElement.dataset.theme=s.settings.dark?'dark':'light';
+ document.querySelector('meta[name="theme-color"]').content=s.settings.dark?'#111923':'#f4f6fa';
+ themeToggle.setAttribute('aria-checked',String(s.settings.dark));
+ themeToggle.disabled=false;
+}
+
+themeToggle.onclick=()=>{
+ s.settings.dark=!s.settings.dark;
+ applyTheme();
+ save();
+};
+
 function activityReport(){
  const rows=entries(),all=rows.filter(x=>x.a!=null),seen=new Set(),first=[],again=[];
  for(const x of all){(seen.has(x.q.id)?again:first).push(x);seen.add(x.q.id)}
@@ -84,14 +122,15 @@ function activityReport(){
  return card('Study activity',streak+' day streak · '+Math.round(s.history.reduce((a,t)=>a+t.end-t.start,0)/60000)+' elapsed session minutes'+weekly)+card('First and repeat attempts',stats(first).p+'% on '+first.length+' first attempts · '+stats(again).p+'% on '+again.length+' repeat attempts')+card('Recent score trend',history.map(t=>{let r=score(items(t),t.answers,t.penalty);return '<details><summary>'+esc(t.title)+' · '+r.marks+' / '+t.ids.length+'</summary><progress max="100" value="'+r.accuracy+'"></progress>'+r.accuracy+'% accuracy</details>'}).join('')||'Complete a session to see your trend.')
 }
 function render(){
- const [route,subject]=location.hash.slice(1).split('/').map(part=>{
+ const [route,subject,openTopic]=location.hash.slice(1).split('/').map(part=>{
   try{return decodeURIComponent(part)}catch{return ''}
  });
  page=[...pages,'Session','Results'].includes(route)?route:'Dashboard';
  const selected=page==='Learn'&&subjects.includes(subject)?subject:null;
- if(selected!==learnSubject)filter='';
+ if(selected!==learnSubject||openTopic)filter='';
  learnSubject=selected;
  const settings=s.settings;
+ applyTheme();
  document.body.style.fontSize=settings.size+'px';
  nav.innerHTML=pages.map((p,i)=>'<a'+(p===page?' aria-current="page"':'')+
   ' href="#'+encodeURIComponent(p)+'">'+esc(settings.lang==='తెలుగు'?te[i]:p)+'</a>').join('');
@@ -99,7 +138,8 @@ function render(){
  let h='';
 switch(page){
 case 'Dashboard':{let days=Math.ceil((new Date(settings.date+'T00:00:00')-new Date(new Date().toDateString()))/86400000);h='<div class="hero"><small>YOUR NEXT SESSION</small><h2>'+esc(active?active.title:plan()[0]||'Mixed revision')+'</h2><p>'+Math.max(0,days)+' days to your target (board date tentative) · '+settings.goal+' questions per day</p>'+btn(active?'Resume session':'Start practice',active?'go':'topic',active?'Session':plan()[0]||topics[0],'primary')+'</div><div class="grid">'+[['Attempts',total.n],['Unique questions',new Set(rows.filter(x=>x.a!=null).map(x=>x.q.id)).size],['Accuracy',total.p+'%']].map(([k,v])=>card(k,'<b class="metric">'+v+'</b>')).join('')+'</div>'+card('Chapter progress',s.completed.length+' of '+topics.length+' available chapters complete<progress value="'+s.completed.length+'" max="'+topics.length+'"></progress>')+card('Recent sessions',s.history.slice(-5).reverse().map(t=>btn(t.title+' · '+score(items(t),t.answers,t.penalty).marks+' marks','review',s.history.indexOf(t))).join(' ')||'Your first submitted session will appear here.');break}
-case 'Learn':h=learn();break;
+case 'Learn':h=learn(openTopic);break;
+case 'Quick Review':h=quickReview(subject);break;
 case 'Practice':case 'Mock tests':h=(page==='Mock tests'?papers.map((p,i)=>card(p.title,p.minutes+' minutes · original revision paper '+btn('Begin paper','paper',i))).join(''):'')+card(page==='Practice'?'Build a practice session':'Timed sectional or mixed mock','<label>Subject'+sel('subject',['All subjects',...subjects])+'</label><label>Chapter'+sel('topic',['All chapters',...topics])+'</label><label>Difficulty'+sel('level',['Any','Easy','Moderate'])+'</label><label>Question pool'+sel('pool',['All','Mistakes','Unattempted','Bookmarks','Weak topics'])+'</label><label>Questions<input type="number" id="count" value="'+(page==='Practice'?10:25)+'" min="1" max="'+bank.length+'"></label><label>Mode'+sel('mode',page==='Practice'?['Learn','Exam']:['Exam'])+'</label><label>Exam time in minutes<input type="number" id="minutes" value="'+(page==='Practice'?10:23)+'" min="1" max="360"></label>'+btn('Start session','start','','primary'))+'<p>Available pool: '+bank.length+' original questions. Numerical drills share methods across different inputs. Mixed mocks use this pool and have no official subject weighting.</p>';break;
 case 'Previous papers':h=card('Board papers and answer keys','<p>Use the board’s recruitment archive for official releases. This edition contains original practice only.</p><a href="'+board+'">Open recruitment board ↗</a><p><a href="https://merupulu.com/wp-content/uploads/2022/08/ts-constables-questionpaper-B-series-2022-time-557_watermark.pdf">28 August 2022 preliminary paper (external scan) ↗</a></p><a href="https://previousyearquestions.app/tslprb/2022/">2022 final key archive (match booklet code) ↗</a>');break;
 case 'Current affairs':h='<p>Selected events · checked 4 December 2026</p>'+bank.filter(q=>q.date).sort((a,b)=>b.date.localeCompare(a.date)).map(q=>card(q.date+' · '+q.topic,'<b>'+esc(promptText(q))+'</b>'+explain(q)+'<a href="'+q.source+'">Read source ↗</a>')).join('')+btn('Practise these events','ca');break;
@@ -155,4 +195,8 @@ const obj=x=>x&&typeof x==='object'&&!Array.isArray(x),idx=(x,n)=>Number.isInteg
 const test=t=>obj(t)&&Array.isArray(t.ids)&&t.ids.length>0&&t.ids.every(id=>typeof id==="string"&&Object.hasOwn(byId,id))&&Array.isArray(t.answers)&&t.answers.length===t.ids.length&&t.answers.every(a=>a===null||idx(a,4))&&idx(t.at,t.ids.length)&&[t.visited,t.flags].every(l=>Array.isArray(l)&&l.every(i=>idx(i,t.ids.length)))&&Number.isFinite(t.start)&&Number.isFinite(t.deadline)&&['Exam','Learn'].includes(t.mode)&&typeof t.title==='string'&&range(t.penalty,0,1);
 return obj(v)&&v.version===1&&obj(v.settings)&&/^\d{4}-\d{2}-\d{2}$/.test(v.settings.date)&&range(v.settings.hours,.25,24)&&range(v.settings.goal,1,500)&&range(v.settings.size,15,26)&&range(v.settings.penalty,0,1)&&subjects.includes(v.settings.weak)&&['English','తెలుగు'].includes(v.settings.lang)&&typeof v.settings.dark==='boolean'&&Array.isArray(v.history)&&v.history.every(t=>test(t)&&Number.isFinite(t.end))&&(v.active===null||test(v.active))&&Array.isArray(v.completed)&&v.completed.every(t=>topics.includes(t))&&Array.isArray(v.stars)&&v.stars.every(id=>Object.hasOwn(byId,id))&&obj(v.notes)&&Object.values(v.notes).every(x=>typeof x==='string')&&obj(v.tasks)&&Object.values(v.tasks).every(x=>typeof x==='boolean')&&Array.isArray(v.runs)&&v.runs.every(x=>Array.isArray(x)&&x.length===3&&x.every(y=>typeof y==='string'))&&obj(v.revision)&&Object.entries(v.revision).every(([t,r])=>topics.includes(t)&&obj(r)&&idx(r.stage,5)&&Number.isFinite(r.date))}
 app.onchange=async e=>{if(e.target.id!=='import'||!e.target.files.length)return;try{const v=JSON.parse(await e.target.files[0].text());if(!validBackup(v))throw Error();if(confirm('Replace device progress with this backup?')){await db.save(v);s=v;last=null;render()}}catch{alert('Invalid or incompatible backup. Your progress is intact.')}};
-try{const parts=await Promise.all(['numerical','concepts'].map(async n=>{const r=await fetch('data/'+n+'.json');if(!r.ok)throw Error(n);return r.json()}));[lessons,papers]=await Promise.all(['lessons','papers'].map(async n=>(await fetch('data/'+n+'.json')).json()));bank=parts.flat();byId=Object.fromEntries(bank.map(q=>[q.id,q]));topics=[...new Set(bank.map(q=>q.topic))];subjects=[...new Set(bank.map(q=>q.subject))];db=await openStore();s=await db.read()||fresh();window.onhashchange=()=>{render();document.querySelector('#page-title')?.focus()};render();setInterval(tick,500);if('serviceWorker' in navigator){await navigator.serviceWorker.register('./sw.js');await navigator.serviceWorker.ready;document.querySelector('#storage').textContent='Available offline'}}catch{document.querySelector('#storage').textContent='Could not load app or offline files. Reopen online with browser storage enabled.'}
+try{const parts=await Promise.all(['numerical','concepts'].map(async n=>{const r=await fetch('data/'+n+'.json');if(!r.ok)throw Error(n);return r.json()}));[lessons,papers,review]=await Promise.all(['lessons','papers','review'].map(async n=>(await fetch('data/'+n+'.json')).json()));bank=parts.flat();byId=Object.fromEntries(bank.map(q=>[q.id,q]));topics=[...new Set(bank.map(q=>q.topic))];subjects=[...new Set(bank.map(q=>q.subject))];db=await openStore();s=await db.read()||fresh();window.onhashchange=()=>{
+render();
+const target=document.querySelector('.chapter[open] > summary')||document.querySelector('#page-title');
+target?.focus();
+};render();setInterval(tick,500);if('serviceWorker' in navigator){await navigator.serviceWorker.register('./sw.js');await navigator.serviceWorker.ready;document.querySelector('#storage').textContent='Available offline'}}catch{document.querySelector('#storage').textContent='Could not load app or offline files. Reopen online with browser storage enabled.'}
