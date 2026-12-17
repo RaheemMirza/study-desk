@@ -1,4 +1,4 @@
-# Coverage as of 4 December 2026
+# Coverage as of 17 December 2026
 
 Scope: 2026 SCT PC Civil and equivalent posts. Verified July notification, paragraph 16 and Annexures II and III, plus August and September age amendments. Recruitment date shown by default is tentative. Subject distributions are editorial. No historical weightage is asserted.
 
@@ -17,3 +17,7 @@ Scope: 2026 SCT PC Civil and equivalent posts. Verified July notification, parag
 |Reasoning|120|Directions, Ranking, Series|
 
 The numerical bank contains 40 parameter sets per method. Each study topic includes at least one worked item. General studies coverage is selective, mostly single-concept lessons. Current affairs contains selected dated items across December 2025 to November 2026. Full exam-level mock sets, comprehensive lessons, a full historical-paper analysis and 10,000 independently validated questions are outstanding. See progress.json for remaining batches.
+
+Learn includes four short English guides. PYQs maps them to selected items in the 28 August 2022 preliminary paper, Series B, linked under Previous papers.
+
+Current affairs includes 28 selected reading entries for 18 December 2025 through 17 December 2026. The separate practice bank retains its original questions.

@@ -1,6 +1,8 @@
 {
   "batch": 1,
-  "checked": "2026-12-04",
+  "checked": "2026-12-17",
+  "priorityGuides": 4,
+  "currentAffairsReadingEntries": 28,
   "questions": 597,
   "numericalVariants": 520,
   "numericalFamilies": 13,

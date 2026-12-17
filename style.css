@@ -298,3 +298,8 @@ summary { min-height: 36px; font-weight: 650; overflow-wrap: anywhere; }
 @media (prefers-reduced-motion: reduce) {
   .subject-card { transition: none; }
 }
+
+.annual p + p { padding-top: 1em; border-top: 1px solid var(--line); }
+.annual small { display: inline-block; margin-right: .5em; }
+.annual strong { color: var(--accent); }
+.annual .citation { color: var(--muted); font-size: .8em; white-space: nowrap; }

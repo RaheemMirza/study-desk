@@ -1,8 +1,10 @@
+import {affairs} from './affairs.js';
+import {guides} from './guides.js';
 import {openStore,score} from './store.js';
 const app=document.querySelector('#app'),nav=document.querySelector('nav');
 const themeToggle=document.querySelector('#theme-toggle');
-const pages=['Dashboard','Learn','Quick Review','Practice','Mock tests','Previous papers','Current affairs','Revision','Study planner','Analytics','Physical tests','Settings'];
-const te=['డాష్‌బోర్డ్','పాఠాలు','సంక్షిప్త పునశ్చరణ','సాధన','నమూనా పరీక్షలు','గత ప్రశ్నపత్రాలు','వర్తమాన అంశాలు','పునశ్చరణ','అధ్యయన ప్రణాళిక','విశ్లేషణ','దేహదారుఢ్య పరీక్షలు','సెట్టింగులు'];
+const pages=['Dashboard','Learn','PYQs','Quick Review','Practice','Mock tests','Previous papers','Current affairs','Revision','Study planner','Analytics','Physical tests','Settings'];
+const te=['డాష్‌బోర్డ్','పాఠాలు','PYQs','సంక్షిప్త పునశ్చరణ','సాధన','నమూనా పరీక్షలు','గత ప్రశ్నపత్రాలు','వర్తమాన అంశాలు','పునశ్చరణ','అధ్యయన ప్రణాళిక','విశ్లేషణ','దేహదారుఢ్య పరీక్షలు','సెట్టింగులు'];
 const fresh=()=>({version:1,history:[],active:null,notes:{},stars:[],completed:[],revision:{},runs:[],tasks:{},settings:{date:'2026-12-20',goal:25,hours:2,weak:'Telangana',lang:'English',dark:true,size:17,penalty:.2}});
 const esc=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const btn=(label,action,value='',cls='')=>'<button class="'+cls+'" data-act="'+action+'" data-v="'+esc(value)+'">'+esc(label)+'</button>';
@@ -59,9 +61,62 @@ function chapter(topic,subject,open){
   '</div>'+note('chapter/'+topic)+'</div></details>';
 }
 
+function currentReading(){
+ const lines=affairs.map(([date,cue,body,source])=>{
+  const url=typeof source==='number'?'https://www.pib.gov.in/PressReleasePage.aspx?PRID='+source:source;
+  return '<p><small>'+esc(date)+'</small> <strong>'+esc(cue)+'</strong><br>'+esc(body)+
+   ' <a class="citation" aria-label="'+esc('Source for '+cue)+'" href="'+esc(url)+'">Source ↗</a></p>';
+ });
+ return '<article class="lesson-reading annual" lang="en"><p>18 December 2025 – 17 December 2026 · '+lines.length+
+  ' selected events · about 6 minutes</p><p>Read through once. On your second pass, pause at each bold phrase and say the matching place, person or number before reading on.</p>'+
+  lines.join('')+'<p><strong>One last memory check</strong><br>Say the three observances on the 21st in April, June and October. Then recall the Union deficit, the state budget presenter and India’s rank at all three games.</p></article>';
+}
+
+function unresolvedMistakes(){
+ const latest=new Map();
+ for(const {q,a} of entries())if(a!=null)latest.set(q.id,a);
+ return bank.filter(q=>latest.has(q.id)&&latest.get(q.id)!==q.key);
+}
+
+function revisionRound(){
+ const mistakes=unresolvedMistakes().length;
+ const steps=[
+  ['8 min','Read the four priority lessons','Close each lesson and retell it in three sentences. Start with Telangana.','Learn'],
+  ['7 min','Read the year in current affairs','Repeat each bold cue with its date or number.','Current affairs'],
+  ['5 min','Review PYQ topics','Recall the key facts before reading the reminders.','PYQs'],
+  ['5 min','Refresh arithmetic','Write the percentage, profit and work formulas from memory, then check them.','Quick Review']
+ ];
+ return card('30-minute revision round',steps.map(([time,title,tip,route])=>
+  '<p><small>'+time+'</small> · <a href="#'+encodeURIComponent(route)+'">'+title+'</a><br>'+tip+'</p>').join('')+
+  '<p><small>5 min</small> · Test yourself. Repeat missed facts tonight and again tomorrow morning.</p>'+
+  (s.active?btn('Resume session','go','Session','primary'):btn(mistakes?'Retry up to 5 mistakes':'Try 5 mixed questions','sprint','','primary')));
+}
+
+function guideLinks(){
+ return '<h2>Study first</h2><ul class="subject-grid">'+guides.map(g=>
+  '<li><a class="subject-card" href="'+learnLink(g.subject,g.title)+'"><small>'+esc(g.subject)+
+  '</small><div class="subject-title"><h2>'+esc(g.title)+'</h2><span aria-hidden="true">→</span></div></a></li>'
+ ).join('')+'</ul><a class="lesson-link" href="#PYQs">What to revise from past papers →</a><h2>All subjects</h2>';
+}
+
+function guideReading(g,open){
+ return '<details class="chapter"'+(open?' open':'')+'><summary><span>'+esc(g.title)+
+  '</span><small>Study first</small></summary><div class="chapter-content lesson-reading" lang="en">'+
+  g.paragraphs.map(p=>'<p>'+esc(p)+'</p>').join('')+'<p><strong>Recall first</strong> · Look away and explain the sequence in your own words. Then check these points.</p><p><strong>Remember for the exam</strong><br>'+
+  esc(g.recall)+'</p>'+note('guide/'+g.title)+'</div></details>';
+}
+
+function pastTopics(){
+ return '<p class="page-intro">Short on time? Read these points first. They come from selected items in the 28 August 2022 constable preliminary paper, Series B. One paper cannot predict topic frequency.</p>'+
+  guides.map(g=>card(g.title,'<small>'+esc(g.subject)+' · Paper items '+esc(g.refs)+'</small><div class="lesson-reading" lang="en"><p>'+
+   esc(g.focus)+'</p><p><strong>Revise</strong> · '+esc(g.recall)+'</p></div><a class="lesson-link" href="'+
+   learnLink(g.subject,g.title)+'">Read the short lesson →</a>')).join('')+
+  '<a class="lesson-link" href="#Previous%20papers">Paper sources →</a>';
+}
+
 function learn(openTopic){
  if(!learnSubject){
-  return '<p class="page-intro">Choose a subject to read its lessons and practise what you learn.</p>'+
+  return guideLinks()+'<p class="page-intro">Choose a subject to read its lessons and practise what you learn.</p>'+
    '<ul class="subject-grid" aria-label="Subjects">'+subjects.map(subject=>{
     const subjectTopics=topics.filter(topic=>topicBank(topic,subject).length);
     const completed=subjectTopics.filter(topic=>s.completed.includes(topic)).length;
@@ -78,7 +133,9 @@ function learn(openTopic){
 
 function chapters(openTopic){
  const query=filter.trim().toLowerCase();
- return topics.filter(topic=>{
+ const guide=guides.find(g=>g.subject===learnSubject && [g.title,g.recall,...g.paragraphs].join(' ').toLowerCase().includes(query));
+ const reading=guide?guideReading(guide,guide.title===openTopic):'';
+ return reading+topics.filter(topic=>{
   const sections=lessons[learnSubject][topic];
   const reference=review[learnSubject]?.[topic];
   return sections && (topic.toLowerCase().includes(query)||sections.some(({heading,text})=>
@@ -137,12 +194,13 @@ function render(){
  const rows=entries(),total=stats(rows),active=s.active;
  let h='';
 switch(page){
-case 'Dashboard':{let days=Math.ceil((new Date(settings.date+'T00:00:00')-new Date(new Date().toDateString()))/86400000);h='<div class="hero"><small>YOUR NEXT SESSION</small><h2>'+esc(active?active.title:plan()[0]||'Mixed revision')+'</h2><p>'+Math.max(0,days)+' days to your target (board date tentative) · '+settings.goal+' questions per day</p>'+btn(active?'Resume session':'Start practice',active?'go':'topic',active?'Session':plan()[0]||topics[0],'primary')+'</div><div class="grid">'+[['Attempts',total.n],['Unique questions',new Set(rows.filter(x=>x.a!=null).map(x=>x.q.id)).size],['Accuracy',total.p+'%']].map(([k,v])=>card(k,'<b class="metric">'+v+'</b>')).join('')+'</div>'+card('Chapter progress',s.completed.length+' of '+topics.length+' available chapters complete<progress value="'+s.completed.length+'" max="'+topics.length+'"></progress>')+card('Recent sessions',s.history.slice(-5).reverse().map(t=>btn(t.title+' · '+score(items(t),t.answers,t.penalty).marks+' marks','review',s.history.indexOf(t))).join(' ')||'Your first submitted session will appear here.');break}
+case 'Dashboard':{let days=Math.ceil((new Date(settings.date+'T00:00:00')-new Date(new Date().toDateString()))/86400000);h=revisionRound()+'<div class="hero"><small>YOUR NEXT SESSION</small><h2>'+esc(active?active.title:plan()[0]||'Mixed revision')+'</h2><p>'+Math.max(0,days)+' days to your target (board date tentative) · '+settings.goal+' questions per day</p>'+btn(active?'Resume session':'Start practice',active?'go':'topic',active?'Session':plan()[0]||topics[0],'primary')+'</div><div class="grid">'+[['Attempts',total.n],['Unique questions',new Set(rows.filter(x=>x.a!=null).map(x=>x.q.id)).size],['Accuracy',total.p+'%']].map(([k,v])=>card(k,'<b class="metric">'+v+'</b>')).join('')+'</div>'+card('Chapter progress',s.completed.length+' of '+topics.length+' available chapters complete<progress value="'+s.completed.length+'" max="'+topics.length+'"></progress>')+card('Recent sessions',s.history.slice(-5).reverse().map(t=>btn(t.title+' · '+score(items(t),t.answers,t.penalty).marks+' marks','review',s.history.indexOf(t))).join(' ')||'Your first submitted session will appear here.');break}
+case 'PYQs':h=pastTopics();break;
 case 'Learn':h=learn(openTopic);break;
 case 'Quick Review':h=quickReview(subject);break;
 case 'Practice':case 'Mock tests':h=(page==='Mock tests'?papers.map((p,i)=>card(p.title,p.minutes+' minutes · original revision paper '+btn('Begin paper','paper',i))).join(''):'')+card(page==='Practice'?'Build a practice session':'Timed sectional or mixed mock','<label>Subject'+sel('subject',['All subjects',...subjects])+'</label><label>Chapter'+sel('topic',['All chapters',...topics])+'</label><label>Difficulty'+sel('level',['Any','Easy','Moderate'])+'</label><label>Question pool'+sel('pool',['All','Mistakes','Unattempted','Bookmarks','Weak topics'])+'</label><label>Questions<input type="number" id="count" value="'+(page==='Practice'?10:25)+'" min="1" max="'+bank.length+'"></label><label>Mode'+sel('mode',page==='Practice'?['Learn','Exam']:['Exam'])+'</label><label>Exam time in minutes<input type="number" id="minutes" value="'+(page==='Practice'?10:23)+'" min="1" max="360"></label>'+btn('Start session','start','','primary'))+'<p>Available pool: '+bank.length+' original questions. Numerical drills share methods across different inputs. Mixed mocks use this pool and have no official subject weighting.</p>';break;
 case 'Previous papers':h=card('Board papers and answer keys','<p>Use the board’s recruitment archive for official releases. This edition contains original practice only.</p><a href="'+board+'">Open recruitment board ↗</a><p><a href="https://merupulu.com/wp-content/uploads/2022/08/ts-constables-questionpaper-B-series-2022-time-557_watermark.pdf">28 August 2022 preliminary paper (external scan) ↗</a></p><a href="https://previousyearquestions.app/tslprb/2022/">2022 final key archive (match booklet code) ↗</a>');break;
-case 'Current affairs':h='<p>Selected events · checked 4 December 2026</p>'+bank.filter(q=>q.date).sort((a,b)=>b.date.localeCompare(a.date)).map(q=>card(q.date+' · '+q.topic,'<b>'+esc(promptText(q))+'</b>'+explain(q)+'<a href="'+q.source+'">Read source ↗</a>')).join('')+btn('Practise these events','ca');break;
+case 'Current affairs':h=currentReading();break;
 case 'Revision':h=card('Due for revision',due().map(t=>btn(t,'topic',t)).join(' ')||'No topics due today.')+card('Mistake notebook',rows.filter(x=>x.a!=null&&x.a!==x.q.key).length+' incorrect responses. '+btn('Reattempt mistakes','mistakes'))+card('Bookmarked questions',s.stars.map(id=>'<details><summary>'+esc(byId[id].q)+'</summary>'+explain(byId[id])+mark(byId[id])+'</details>').join('')||'Bookmark a question during practice to keep it here.')+'<h2>Quick recall</h2>'+topics.map(t=>'<details><summary>'+esc(topicBank(t)[0].q)+'</summary>'+explain(topicBank(t)[0])+'</details>').join('');break;
 case 'Study planner':h='<p>'+settings.hours+' hours available per day · daily goal '+settings.goal+' questions. Missed chapters stay eligible on the next day.</p>'+Array.from({length:7},(_,i)=>{let d=new Date();d.setDate(d.getDate()+i);let date=d.toLocaleDateString('en-CA'),list=plan(),t=list[i%list.length];return card(d.toLocaleDateString(undefined,{weekday:'long',month:'short',day:'numeric'}),t?'<b>'+esc(t)+'</b><p>Read the lesson in Learn, solve up to '+Math.min(settings.goal,topicBank(t).length)+' available drills, then review errors.</p>'+btn('Open practice','topic',t)+' '+btn(s.tasks[date+'|'+t]?'Completed ✓':'Mark task done','task',date+'|'+t):'Review bookmarked material.')}).join('');break;
 case 'Analytics':h=activityReport()+'<p>Lifetime accuracy '+total.p+'% · Last 50 attempted '+stats(rows.filter(x=>x.a!=null).slice(-50)).p+'%. Topic recommendations start after five responses.</p>'+[...subjects,...topics].map(t=>{let r=stats(rows.filter(x=>x.q.subject===t||x.q.topic===t));return r.n?card(t,r.n+' attempts · '+r.p+'% accuracy<progress max="100" value="'+r.p+'"></progress>'+(r.n>=5&&r.p<70?btn('Revise this area','go','Learn'):'')):''}).join('')+btn('Export scores CSV','csv');break;
@@ -162,7 +220,11 @@ switch(act){
 case 'go':location.hash=v;return;
 case 'topic':start(topicBank(v,learnSubject),s.settings.goal,'Learn',v,0);return;
 case 'paper':{let p=papers[+v];start(p.ids.map(id=>byId[id]),p.ids.length,'Exam',p.title,p.minutes)}return;
-case 'ca':start(bank.filter(q=>q.date),100,'Learn','Current affairs',0);return;
+case 'sprint':{
+ const missed=unresolvedMistakes();
+ start(missed.length?missed:bank,5,'Learn',missed.length?'Mistake review':'Mixed recall',0);
+ return;
+}
 case 'start':if(!validInputs())return;{let list=pool(field('pool')).filter(q=>(field('subject')==='All subjects'||q.subject===field('subject'))&&(field('topic')==='All chapters'||q.topic===field('topic'))&&(field('level')==='Any'||q.level===field('level')));start(list,+field('count'),field('mode'),field('topic')!=='All chapters'?field('topic'):field('subject')==='All subjects'?'Mixed practice':field('subject'),+field('minutes'))}return;
 case 'mistakes':start(pool('Mistakes'),25,'Learn','Mistake review',0);return;
 case 'answer':if(t.mode==='Learn'&&t.answers[t.at]!=null)return;t.answers[t.at]=+v;break;
