@@ -62,14 +62,15 @@ function chapter(topic,subject,open){
 }
 
 function currentReading(){
+ const minutes=Math.ceil(affairs.reduce((sum,[,cue,body])=>sum+(cue+" "+body).split(/\s+/).length,0)/180);
  const lines=affairs.map(([date,cue,body,source])=>{
   const url=typeof source==='number'?'https://www.pib.gov.in/PressReleasePage.aspx?PRID='+source:source;
   return '<p><small>'+esc(date)+'</small> <strong>'+esc(cue)+'</strong><br>'+esc(body)+
    ' <a class="citation" aria-label="'+esc('Source for '+cue)+'" href="'+esc(url)+'">Source ↗</a></p>';
  });
  return '<article class="lesson-reading annual" lang="en"><p>18 December 2025 – 17 December 2026 · '+lines.length+
-  ' selected events · about 6 minutes</p><p>Read through once. On your second pass, pause at each bold phrase and say the matching place, person or number before reading on.</p>'+
-  lines.join('')+'<p><strong>One last memory check</strong><br>Say the three observances on the 21st in April, June and October. Then recall the Union deficit, the state budget presenter and India’s rank at all three games.</p></article>';
+  ' selected briefs · about '+minutes+' minutes</p><p>Read through once. On your second pass, pause at each bold phrase and say the matching place, person or number before reading on.</p>'+
+  lines.join('')+'<p><strong>One last memory check</strong><br>Explain the difference between $135 and $150 for SpaceX. Name the three Hyderabad corporations, the winners of both T20 tournaments and the two countries on either side of the Strait of Hormuz.</p></article>';
 }
 
 function unresolvedMistakes(){
@@ -82,7 +83,7 @@ function revisionRound(){
  const mistakes=unresolvedMistakes().length;
  const steps=[
   ['8 min','Read the four priority lessons','Close each lesson and retell it in three sentences. Start with Telangana.','Learn'],
-  ['7 min','Read the year in current affairs','Repeat each bold cue with its date or number.','Current affairs'],
+  ['7 min','Scan the current affairs headlines','Recall a detail for each bold cue. Read the explanation wherever you get stuck.','Current affairs'],
   ['5 min','Review PYQ topics','Recall the key facts before reading the reminders.','PYQs'],
   ['5 min','Refresh arithmetic','Write the percentage, profit and work formulas from memory, then check them.','Quick Review']
  ];

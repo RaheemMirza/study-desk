@@ -20,4 +20,4 @@ The numerical bank contains 40 parameter sets per method. Each study topic inclu
 
 Learn includes four short English guides. PYQs maps them to selected items in the 28 August 2022 preliminary paper, Series B, linked under Previous papers.
 
-Current affairs includes 28 selected reading entries for 18 December 2025 through 17 December 2026. The separate practice bank retains its original questions.
+Current affairs includes 50 selected reading entries for 18 December 2025 through 17 December 2026. The separate practice bank retains its original questions.
